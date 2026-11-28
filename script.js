@@ -1167,11 +1167,13 @@ document.querySelectorAll("[data-case-study-carousel]").forEach((root) => {
     video.loop = true;
     video.autoplay = true;
     video.playsInline = true;
+    video.controls = false;
     video.setAttribute("muted", "");
     video.setAttribute("loop", "");
     video.setAttribute("autoplay", "");
     video.setAttribute("playsinline", "");
     video.setAttribute("webkit-playsinline", "");
+    video.removeAttribute("controls");
     const play = video.play();
     if (play && typeof play.catch === "function") play.catch(() => {});
   };
@@ -1326,6 +1328,21 @@ document.querySelectorAll("[data-case-study-carousel]").forEach((root) => {
   };
 
   bootstrap();
+
+  window.addEventListener(
+    "load",
+    () => {
+      kickCoverVideos();
+      kickAllDemoVideos();
+    },
+    { once: true },
+  );
+
+  const worksSection = document.getElementById("works");
+  if (worksSection && "MutationObserver" in window) {
+    const worksVideoObserver = new MutationObserver(() => kickCoverVideos());
+    worksVideoObserver.observe(worksSection, { childList: true, subtree: true });
+  }
 
   if (document.body.classList.contains("is-ready")) {
     kickCoverVideos();

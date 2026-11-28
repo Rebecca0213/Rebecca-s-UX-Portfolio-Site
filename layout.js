@@ -55,16 +55,26 @@
                   <span class="sticky-note__resize" aria-hidden="true"></span>
                 </aside>`;
 
+  const isGifCover = (src) => /\.gif(\?|$)/i.test(String(src));
+
   const worksCoverVideo = (coverVideo) =>
     coverVideo
-      ? `<video class="works__cover-video folder__cover-video" src="${asset(coverVideo)}" autoplay muted defaultMuted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>`
+      ? `<video class="works__cover-video folder__cover-video" src="${asset(coverVideo)}" muted autoplay loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>`
       : "";
+
+  const worksCoverFront = (coverSrc) => {
+    if (!coverSrc) return "";
+    if (isGifCover(coverSrc)) {
+      return `<img class="works__cover-gif folder__cover-gif" src="${asset(coverSrc)}" alt="" decoding="async" aria-hidden="true" />`;
+    }
+    return worksCoverVideo(coverSrc);
+  };
 
   const worksFolder = (id, title, label = "", coverVideo = "") => {
     const labelMarkup = label
       ? `<div class="folder__label"><span class="folder__label-text">${label}</span></div>`
       : "";
-    const coverMarkup = coverVideo ? worksCoverVideo(coverVideo) : "";
+    const coverMarkup = coverVideo ? worksCoverFront(coverVideo) : "";
     return `
                   <div class="folder folder--works${coverVideo ? " folder--works-has-cover" : ""}">
                     <svg class="folder__back" viewBox="0 0 300 275.362" preserveAspectRatio="none" aria-hidden="true">
@@ -113,11 +123,14 @@
                       <video
                         src="${asset(src)}"
                         ${poster ? `poster="${asset(poster)}"` : ""}
-                        autoplay
                         muted
+                        autoplay
                         loop
                         playsinline
+                        webkit-playsinline
                         preload="auto"
+                        disablepictureinpicture
+                        disableremoteplayback
                       ></video>
                     </div>`;
 
@@ -778,6 +791,7 @@
                 client: "Questrade",
                 href: "case-studies/marketing-pages.html",
                 shipped: "Oct 2024",
+                coverVideo: "assets/case-studies/questrade/ManagedInvesting.mp4?v=2",
               })}
               ${peekFolder({
                 id: 10,
@@ -785,6 +799,7 @@
                 client: "A personal project",
                 href: "case-studies/linkedin-redesign.html",
                 concept: "Concept",
+                coverVideo: "assets/case-studies/linkedin/LinkedInMentorship.mp4?v=3",
                 sideAsset: {
                   src: "assets/about/ux-design-awards-nominated-2022.png?v=original",
                   alt: "UX Design Awards nominated 2022",
@@ -796,6 +811,7 @@
                 client: "Meaningful Work",
                 href: "case-studies/social-startup-portal.html",
                 shipped: "April 2022",
+                coverVideo: "assets/case-studies/social-startup-portal/OpportunityDashboard.mp4?v=3",
               })}
               ${
                 hideConceptFolders()
