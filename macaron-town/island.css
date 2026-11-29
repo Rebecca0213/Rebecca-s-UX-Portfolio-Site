@@ -72,6 +72,17 @@
   opacity: 0;
 }
 
+/* Repeat visit in the same tab: modules usually come from the service worker cache. */
+.island.island--returning .island__loader {
+  background: rgba(255, 252, 248, 0.78);
+}
+
+.island.island--returning .island__loader-label {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  opacity: 0.72;
+}
+
 .island__loader-macaron {
   width: 58px;
   height: auto;

@@ -1,5 +1,7 @@
 (() => {
   const BASE = /\/case-studies(\/|$)/.test(window.location.pathname) ? "../" : "";
+  // Flip off when case studies are ready to share again (keep in sync with case-study-lock.js).
+  const CASE_STUDIES_LOCKED = true;
   const asset = (path) => {
     if (!path) return "";
     const hashIndex = path.indexOf("#");
@@ -221,7 +223,7 @@
     shipLabel = "Shipped",
     coverVideo = "",
   }) => {
-    const isLocked = locked;
+    const isLocked = CASE_STUDIES_LOCKED || locked;
     const extraShots = extras
       .map((src, i) => shot(src, `works__shot--${i + 1}`))
       .join("");

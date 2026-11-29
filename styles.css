@@ -494,12 +494,18 @@ body.page-case-study .page-loader__panel--case {
   text-decoration: none;
   letter-spacing: -0.02em;
   line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  margin: -10px 0 -10px -16px;
+  border-radius: 8px;
 }
 
 .nav__links {
   display: flex;
   align-items: center;
-  gap: 48px;
+  gap: 28px;
   margin-left: auto;
 }
 
@@ -509,6 +515,13 @@ body.page-case-study .page-loader__panel--case {
   color: var(--text);
   text-decoration: none;
   line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 18px;
+  margin: -12px -8px;
+  border-radius: 8px;
   transition: opacity 0.2s;
 }
 

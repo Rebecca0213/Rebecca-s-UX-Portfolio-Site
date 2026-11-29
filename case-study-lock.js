@@ -1,4 +1,7 @@
 (() => {
+  // Flip off when case studies are ready to share again.
+  const LOCK_ALL_CASE_STUDIES = true;
+
   const PASSWORD = "becca";
   // Session-only storage: unlocks clear when the browser session ends (tab/window closed).
   const STORAGE_KEY = "caseStudyUnlockedSlugs";
@@ -21,9 +24,13 @@
     }
   };
 
-  const isProtectedSlug = (slug) => PROTECTED_SLUGS.has(slug);
+  const isProtectedSlug = (slug) =>
+    LOCK_ALL_CASE_STUDIES ? Boolean(slug) : PROTECTED_SLUGS.has(slug);
 
-  const isProtectedHref = (href) => isProtectedSlug(getSlugFromHref(href));
+  const isProtectedHref = (href) => {
+    const slug = getSlugFromHref(href);
+    return LOCK_ALL_CASE_STUDIES ? Boolean(slug) : isProtectedSlug(slug);
+  };
 
   const isCurrentPageProtected = () => {
     if (!window.location.pathname.includes("/case-studies/")) return false;
@@ -42,7 +49,8 @@
     }
   };
 
-  const isUnlocked = (slug) => Boolean(slug) && getUnlockedSlugs().has(slug);
+  const isUnlocked = (slug) =>
+    !LOCK_ALL_CASE_STUDIES && Boolean(slug) && getUnlockedSlugs().has(slug);
 
   const setUnlocked = (slug) => {
     if (!slug) return;
@@ -155,7 +163,16 @@
 
     lockRoot = document.createElement("div");
     lockRoot.className = "case-study-lock";
-    lockRoot.innerHTML = `
+    lockRoot.innerHTML = LOCK_ALL_CASE_STUDIES
+      ? `
+      <div class="case-study-lock__panel" role="dialog" aria-modal="true" aria-labelledby="case-study-lock-title">
+        <p class="case-study-lock__eyebrow">Featured works</p>
+        <h2 class="case-study-lock__title" id="case-study-lock-title">Case studies are paused for now</h2>
+        <p class="case-study-lock__lede">Project write-ups are temporarily unavailable while they are being updated.</p>
+        <a class="case-study-lock__back" href="${back.href}">← ${back.label}</a>
+      </div>
+    `
+      : `
       <div class="case-study-lock__panel" role="dialog" aria-modal="true" aria-labelledby="case-study-lock-title">
         <p class="case-study-lock__eyebrow">Portfolio access</p>
         <h2 class="case-study-lock__title" id="case-study-lock-title">This case study is password protected</h2>
@@ -178,6 +195,8 @@
     `;
 
     document.body.appendChild(lockRoot);
+
+    if (LOCK_ALL_CASE_STUDIES) return lockRoot;
 
     const form = lockRoot.querySelector(".case-study-lock__form");
     const input = lockRoot.querySelector(".case-study-lock__input");
@@ -218,10 +237,12 @@
     lockRoot.classList.add("case-study-lock--open");
     document.documentElement.classList.add("case-study-locked");
 
-    const input = lockRoot.querySelector(".case-study-lock__input");
-    const error = lockRoot.querySelector(".case-study-lock__error");
-    error.hidden = true;
-    window.requestAnimationFrame(() => input.focus());
+    if (!LOCK_ALL_CASE_STUDIES) {
+      const input = lockRoot.querySelector(".case-study-lock__input");
+      const error = lockRoot.querySelector(".case-study-lock__error");
+      error.hidden = true;
+      window.requestAnimationFrame(() => input.focus());
+    }
   };
 
   const hideLock = () => {
@@ -259,7 +280,7 @@
       if (isUnlocked(slug)) return;
 
       event.preventDefault();
-      showLock({ href: link.href });
+      showLock({ href: LOCK_ALL_CASE_STUDIES ? null : link.href });
     });
   };
 

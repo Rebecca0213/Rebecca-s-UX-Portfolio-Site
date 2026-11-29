@@ -8,6 +8,10 @@
 const island = document.querySelector(".island");
 const stage = island?.querySelector(".island__stage");
 
+if (island && sessionStorage.getItem("island-cache-ready") === "1") {
+  island.classList.add("island--returning");
+}
+
 const VENUE_IDS = new Set(["grand-salon", "la-douceur", "blue-bookshop"]);
 
 function syncBlendTransition(world, shared) {
@@ -145,6 +149,7 @@ if (stage && hasWebGL() && !reduceMotion.matches) {
     // The build can outlast the poster; if the intro finished underneath it, fly in again.
     if (!world.rig.flying) world.rig.replayIntro();
     island.classList.add("is-live");
+    sessionStorage.setItem("island-cache-ready", "1");
     requestAnimationFrame(() => world.resize());
   } catch (error) {
     console.error("Cloud Cream Island failed to start", error);
