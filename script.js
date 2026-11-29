@@ -266,6 +266,8 @@ if (audio) {
 const cursor = document.querySelector(".hero__cursor");
 const interactiveZs = document.querySelectorAll(".accent-z--interactive");
 const heroAccentZ = document.querySelector(".hero__title .accent-z--interactive");
+const navAccentZ = document.querySelector(".nav__logo .accent-z--interactive");
+const restingAccentZ = heroAccentZ || navAccentZ;
 
 function bounceZ(element) {
   element.classList.remove("is-bouncing");
@@ -363,7 +365,7 @@ if (!document.body.classList.contains("page-home")) {
   initHeroTitleWave();
 }
 
-if (cursor && !document.body.classList.contains("page-home")) {
+if (cursor) {
   let hasPointer = false;
   let rafId = 0;
   let nextX = 0;
@@ -391,10 +393,10 @@ if (cursor && !document.body.classList.contains("page-home")) {
   }
 
   function positionOnZ() {
-    if (hasPointer || !heroAccentZ) return;
+    if (hasPointer || !restingAccentZ) return;
 
-    const zRect = heroAccentZ.getBoundingClientRect();
-    placeAt(zRect.right - 4, zRect.top + 10);
+    const zRect = restingAccentZ.getBoundingClientRect();
+    placeAt(zRect.right - 2, zRect.top + zRect.height * 0.72);
     cursor.classList.add("is-visible");
   }
 

@@ -596,7 +596,7 @@
     },
 
     nav() {
-      return `
+      return `${html.cursor()}
     <header class="nav">
       <a href="${asset("index.html")}" class="nav__logo">
         Rebecca S<span class="accent-z accent-z--interactive" tabindex="0">z</span>eto
@@ -661,25 +661,7 @@
     cursor() {
       return `
     <div class="hero__cursor" aria-hidden="true">
-      <span class="hero__cursor-label">You</span>
-      <svg class="hero__cursor-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" fill="none" aria-hidden="true">
-        <g filter="url(#filter0_d_site_cursor)">
-          <path d="M8.75418 20L5.62291 4.04092L20 11.9182L12.9181 13.9727L8.75418 20Z" fill="black"/>
-          <path d="M8.75418 20L5.62291 4.04092L20 11.9182L12.9181 13.9727L8.75418 20Z" stroke="white"/>
-        </g>
-        <defs>
-          <filter id="filter0_d_site_cursor" x="2.9248" y="2.09064" width="20.3721" height="22.1734" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-            <feFlood flood-opacity="0" result="BackgroundImageFix"/>
-            <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
-            <feOffset dy="1"/>
-            <feGaussianBlur stdDeviation="1"/>
-            <feComposite in2="hardAlpha" operator="out"/>
-            <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
-            <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_site_cursor"/>
-            <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_site_cursor" result="shape"/>
-          </filter>
-        </defs>
-      </svg>
+      <span class="hero__cursor-z accent-z">z</span>
     </div>`;
     },
 
@@ -943,7 +925,7 @@ ${items}
     loader: () => write(html.loader()),
     nav: () => write(html.nav()),
     footer: () => write(html.footer()),
-    cursor: () => {},
+    cursor: () => write(html.cursor()),
     featuredWorks: () => {
       try {
         write(html.featuredWorks());

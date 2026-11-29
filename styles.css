@@ -738,16 +738,34 @@ body.page-case-study .page-loader__panel--case {
   }
 }
 
-body.page-home .hero__cursor,
-.hero__cursor {
-  display: none !important;
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: none;
+  }
+
+  body a,
+  body button,
+  body [role="button"],
+  body input[type="submit"],
+  body input[type="button"],
+  body label,
+  body select,
+  body summary,
+  body .accent-z--interactive,
+  body.page-home .island__stage canvas {
+    cursor: none;
+  }
+
+  body.page-home .island__stage canvas:active {
+    cursor: none;
+  }
 }
 
 .hero__cursor {
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 1000;
+  z-index: 10000;
   display: block;
   pointer-events: none;
   user-select: none;
@@ -759,38 +777,16 @@ body.page-home .hero__cursor,
   opacity: 1;
 }
 
-.hero__cursor-icon {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 2;
+.hero__cursor-z {
   display: block;
-  width: 24px;
-  height: 25px;
-  /* Align SVG tip to the pointer position */
-  transform: translate(-6px, -4px);
-}
-
-.hero__cursor-label {
-  position: absolute;
-  top: 18px;
-  left: 14px;
-  z-index: 1;
-  display: inline-flex;
-  padding: 8px 20px 8px 16px;
-  align-items: flex-start;
-  gap: 8px;
-  border-radius: 2px 24px 24px 24px;
-  border: 2px solid #dd2590;
-  background: #ee46bc;
-  box-shadow: 4px 4px 10px 0 rgba(238, 70, 188, 0.16);
-  color: #fff;
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 600;
-  font-style: normal;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
+  font-family: var(--font-script);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 0.9;
+  color: var(--accent-green);
+  transform: translate(-28%, -18%) rotate(-8deg);
+  transform-origin: 20% 80%;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.85));
 }
 
 .hero__tagline {
@@ -12512,26 +12508,7 @@ body.page-contact .contact-page__caller {
 
 /* Coffee falling from the spout into the dripper */
 .coming-soon__pour {
-  position: absolute;
-  left: 50.4%;
-  top: 58%;
-  width: 1.5%;
-  height: 11.5%;
-  border-radius: 999px;
-  transform: rotate(12deg);
-  transform-origin: top center;
-  background-image: repeating-linear-gradient(
-    180deg,
-    rgba(96, 52, 24, 0.95) 0,
-    rgba(146, 88, 44, 0.95) 7px,
-    rgba(96, 52, 24, 0.95) 14px
-  );
-  background-size: 100% 14px;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 82%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 82%, transparent 100%);
-  filter: blur(0.4px);
-  pointer-events: none;
-  animation: coming-soon-pour 0.5s linear infinite;
+  display: none;
 }
 
 /* Bloom where the stream hits the coffee bed */
@@ -12775,12 +12752,6 @@ body.page-contact .contact-page__caller {
 
   84% {
     transform: rotate(0.2deg) translateY(1px);
-  }
-}
-
-@keyframes coming-soon-pour {
-  to {
-    background-position: 0 14px;
   }
 }
 
