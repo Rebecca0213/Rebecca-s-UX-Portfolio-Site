@@ -14953,10 +14953,9 @@ body.page-home .works__award {
 body.page-home .works__award .hero__award-wrap {
   margin: 0 0 0 8px;
   width: clamp(88px, 11vw, 124px);
-  --award-tilt: 6deg;
+  --award-tilt: 0deg;
   --peel: 0;
-  perspective: 900px;
-  perspective-origin: 30% 120%;
+  perspective: none;
 }
 
 body.page-home .works__award .hero__award {
@@ -14964,8 +14963,8 @@ body.page-home .works__award .hero__award {
 }
 
 body.page-home .works__award .hero__award-sticker {
-  transform: rotate(var(--award-tilt));
-  transform-origin: 50% 60%;
+  transform: none;
+  transform-origin: center center;
 }
 
 @media (max-width: 767px) {
