@@ -10,11 +10,11 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Grand+Hotel&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Pacifico&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="../styles.css?v=case-study-arch-half1" />
-    <script src="../case-study-lock.js?v=locked-all1"></script>
+    <link rel="stylesheet" href="../styles.css?v=case-study-dfp-concise2" />
+    <script src="../case-study-lock.js?v=unlocked3"></script>
   </head>
   <body class="is-loading page-case-study page-case-study--capintel">
-    <script src="../layout.js?v=works-nav2"></script>
+    <script src="../layout.js?v=site-nav6"></script>
     <script>Layout.loader()</script>
     <script>Layout.nav()</script>
 
@@ -45,1378 +45,231 @@
             <ul class="case-study__toc">
               <li><a href="#overview">Overview</a></li>
               <li><a href="#the-problem">The Problem</a></li>
-              <li><a href="#requirements-and-constraints">Requirements and Constraints</a></li>
-              <li><a href="#user-research">User Research</a></li>
-              <li><a href="#advisor-interviews">Advisor Interviews</a></li>
-              <li><a href="#future-vision">Future Vision</a></li>
-              <li><a href="#final-thoughts">Final Thoughts</a></li>
+              <li><a href="#approach">How we approached it</a></li>
+              <li><a href="#the-design">The design</a></li>
+              <li><a href="#outcomes">Outcomes</a></li>
+              <li><a href="#learnings">What I learned</a></li>
             </ul>
           </aside>
 
           <div class="case-study__content">
-          <section class="case-study__section" id="overview">
-            <h2>Overview</h2>
-            <p>This project is a responsive web application that transforms traditional PDF financial proposals into interactive digital experiences. Built for Capintel, a financial technology platform, the tool enables advisors to create and present investment proposals through a modern, modular interface that supports dynamic content, branding customization, and real-time collaboration.</p>
-            <p>The goal was to replace a static document workflow with a guided, interactive experience that feels premium for clients while remaining practical for advisors to assemble and deliver.</p>
-            <figure class="case-study__hero-video case-study__hero-video--section" aria-label="Digital financial proposal product demo">
-              <video
-                src="../assets/case-studies/capintel/proposal-demo.mp4?v=4"
-                poster="../assets/case-studies/capintel/works-pop/overview.png?v=3"
-                autoplay
-                muted
-                defaultmuted
-                loop
-                playsinline
-                webkit-playsinline
-                preload="auto"
-                disablepictureinpicture
-                disableremoteplayback
-              ></video>
-            </figure>
-            <div class="case-study__embed">
-              <iframe
-                title="Digital financial proposal — interactive prototype"
-                src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2FjicywUrS1fd47YR7cnMnyE%2FMVP%3Fnode-id%3D2-12929%26scaling%3Dscale-down-width%26page-id%3D0%253A1"
-                allowfullscreen
-                loading="lazy"
-              ></iframe>
-            </div>
-            <p class="case-study__embed-link">
-              <a
-                href="https://www.figma.com/proto/jicywUrS1fd47YR7cnMnyE/MVP?node-id=2-12929&amp;scaling=scale-down-width&amp;page-id=0%3A1"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Open clickable prototype
-              </a>
-            </p>
-          </section>
-
-          <section class="case-study__section" id="the-problem">
-            <h2>The Problem</h2>
-            <p>The challenge was moving from static PDFs to an interactive, web-based experience while navigating significant unknowns around product shape, advisor workflows, and presentation context — and doing so in a way that could support a company raising and deploying capital at scale, including a $14M funding story tied to the product trajectory.</p>
-          </section>
-
-          <section class="case-study__section" id="requirements-and-constraints">
-            <h2>Requirements and Constraints</h2>
-            <p>Three constraints shaped the design: legal and compliance requirements for financial content, engineering capacity (including the need to leverage existing chart components where possible), and aggressive delivery timelines that required a modular, shippable system rather than a one-off page.</p>
-          </section>
-
-          <section class="case-study__section" id="user-research">
-            <h2>User Research</h2>
-            <h3 class="case-study__subsection">Navigation Bar Research Results</h3>
-            <p>
-              First, navigation is an important part of the proposal that we had to address. In the past, going through PDF proposals was not the best experience (especially if you have many pages to flip through). The upside to having the proposal digitally is the ease of creating an experience where navigating/jumping to different sections of the proposal can be made relatively intuitive and convenient for the user.
-            </p>
-            <p>
-              Below are some of the iterations that we came up with as a team that the user might find helpful using to help them navigate through the digital proposal — we ended up choosing iteration 2.
-            </p>
-
-            <div class="case-study__accordions" data-case-study-disclosures>
-              <div class="case-study__accordion case-study__accordion--recommended">
-                <button
-                  type="button"
-                  class="case-study__accordion-summary"
-                  aria-expanded="false"
-                  aria-controls="nav-iter-panel-2"
-                >
-                  <span class="case-study__accordion-summary-text">
-                    Iteration 2
-                    <span class="case-study__card-badge case-study__card-badge--recommended">Chosen iteration</span>
-                  </span>
-                </button>
-                <div class="case-study__accordion-body" id="nav-iter-panel-2" hidden>
-                  <p class="case-study__accordion-why">
-                    Easy to find content item grouped under a bigger and relevant category.
-                  </p>
-                  <p>
-                    This iteration has the navigation menu on the side. The analysis menu items are nested within accordions to save real estate of the screen.
-                  </p>
-                  <div class="case-study__embed">
-                    <iframe
-                      title="Iteration 2 accordion sidebar navigation — interactive prototype"
-                      src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2Fgetuxis2oFrGsAmMRmIqg4%2FOmni---1.0%3Fnode-id%3D2-14942%26scaling%3Dmin-zoom%26content-scaling%3Dfixed%26starting-point-node-id%3D2%253A15087%26page-id%3D2%253A14913"
-                      allowfullscreen
-                      loading="lazy"
-                    ></iframe>
-                  </div>
-                  <p class="case-study__embed-link">
-                    <a
-                      href="https://www.figma.com/proto/getuxis2oFrGsAmMRmIqg4/Omni---1.0?node-id=2-14942&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=2%3A15087&amp;page-id=2%3A14913"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Open clickable prototype
-                    </a>
-                  </p>
-                  <div class="case-study__stat-grid">
-                    <div class="case-study__stat">
-                      <p class="case-study__stat-label">Direct success rate</p>
-                      <p class="case-study__stat-value">100%</p>
-                    </div>
-                  </div>
-                  <div class="case-study__insights">
-                    <h4 class="case-study__insights-title">Quotes and observations</h4>
-                    <div class="case-study__insight">
-                      <p class="case-study__insight-quote">
-                        “Intuitive/Easy – [with help of content item] grouped under a bigger and relevant category.”
-                      </p>
-                      <p class="case-study__insight-note">
-                        Content grouped under a bigger and relevant category made the item easy to find.
-                      </p>
-                    </div>
-                    <div class="case-study__insight">
-                      <p class="case-study__insight-note">
-                        Quickly found “Top 5 Country Allocations” — quicker than iterations 3 and 4.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="case-study__accordion">
-                <button
-                  type="button"
-                  class="case-study__accordion-summary"
-                  aria-expanded="false"
-                  aria-controls="nav-iter-panel-1"
-                >
-                  Iteration 1
-                </button>
-                <div class="case-study__accordion-body" id="nav-iter-panel-1" hidden>
-                  <p>
-                    This iteration has the navigation menu on the sidebar – expanded. The user would need to scroll through the menu to get to the end of the list of menu items if the section they’re looking for is near-bottom.
-                  </p>
-                  <div class="case-study__embed">
-                    <iframe
-                      title="Iteration 1 expanded sidebar navigation — interactive prototype"
-                      src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2Fgetuxis2oFrGsAmMRmIqg4%2FOmni---1.0%3Fnode-id%3D2-14972%26scaling%3Dmin-zoom%26content-scaling%3Dfixed%26starting-point-node-id%3D2%253A15087%26page-id%3D2%253A14913"
-                      allowfullscreen
-                      loading="lazy"
-                    ></iframe>
-                  </div>
-                  <p class="case-study__embed-link">
-                    <a
-                      href="https://www.figma.com/proto/getuxis2oFrGsAmMRmIqg4/Omni---1.0?node-id=2-14972&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=2%3A15087&amp;page-id=2%3A14913"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Open clickable prototype
-                    </a>
-                  </p>
-                  <div class="case-study__stat-grid">
-                    <div class="case-study__stat">
-                      <p class="case-study__stat-label">Direct success rate</p>
-                      <p class="case-study__stat-value">~65%</p>
-                    </div>
-                    <div class="case-study__stat">
-                      <p class="case-study__stat-label">Bounce (give up) rate</p>
-                      <p class="case-study__stat-value">5.8%</p>
-                    </div>
-                  </div>
-                  <div class="case-study__insights">
-                    <h4 class="case-study__insights-title">Quotes and observations</h4>
-                    <div class="case-study__insight">
-                      <p class="case-study__insight-quote">
-                        “Easy to find..but need to scroll down all the way to find item.”
-                      </p>
-                      <p class="case-study__insight-note">
-                        Sidebar required scrolling all the way to reach lower menu items.
-                      </p>
-                    </div>
-                    <div class="case-study__insight">
-                      <p class="case-study__insight-note">
-                        Unable to find “Assets Allocation”; spent 2m42s on task (checked task 4x and clicked on “Top 5 Country Allocations” multiple times) — gave up.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="case-study__accordion">
-                <button
-                  type="button"
-                  class="case-study__accordion-summary"
-                  aria-expanded="false"
-                  aria-controls="nav-iter-panel-3"
-                >
-                  Iteration 3
-                </button>
-                <div class="case-study__accordion-body" id="nav-iter-panel-3" hidden>
-                  <p>
-                    The navigation bar is at the top for this iteration, with a dropdown coming down that shows the different analysis items upon the user clicking on the menu headings.
-                  </p>
-                  <div class="case-study__embed case-study__embed--wide">
-                    <iframe
-                      title="Iteration 3 top navigation with dropdowns — interactive prototype"
-                      src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2Fgetuxis2oFrGsAmMRmIqg4%2FOmni---1.0%3Fnode-id%3D2-15019%26scaling%3Dscale-down-width%26content-scaling%3Dfixed%26starting-point-node-id%3D2%253A15087%26page-id%3D2%253A14913"
-                      allowfullscreen
-                      loading="lazy"
-                    ></iframe>
-                  </div>
-                  <p class="case-study__embed-link">
-                    <a
-                      href="https://www.figma.com/proto/getuxis2oFrGsAmMRmIqg4/Omni---1.0?node-id=2-15019&amp;scaling=scale-down-width&amp;content-scaling=fixed&amp;starting-point-node-id=2%3A15087&amp;page-id=2%3A14913"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Open clickable prototype
-                    </a>
-                  </p>
-                  <div class="case-study__stat-grid">
-                    <div class="case-study__stat">
-                      <p class="case-study__stat-label">Indirect success rate</p>
-                      <p class="case-study__stat-value">94%</p>
-                    </div>
-                    <div class="case-study__stat">
-                      <p class="case-study__stat-label">Bounce (give up) rate</p>
-                      <p class="case-study__stat-value">5.8%</p>
-                    </div>
-                  </div>
-                  <div class="case-study__insights">
-                    <h4 class="case-study__insights-title">Quotes and observations</h4>
-                    <div class="case-study__insight">
-                      <p class="case-study__insight-quote">
-                        “I think ‘Drawdown details’ is under ‘Holding details’ — I click and it’s not.”
-                      </p>
-                      <p class="case-study__insight-note">
-                        Category title threw the user off — they expected it grouped under Holding details.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="case-study__accordion">
-                <button
-                  type="button"
-                  class="case-study__accordion-summary"
-                  aria-expanded="false"
-                  aria-controls="nav-iter-panel-4"
-                >
-                  Iteration 4
-                </button>
-                <div class="case-study__accordion-body" id="nav-iter-panel-4" hidden>
-                  <p>
-                    The last iteration shows the menu hidden underneath a hamburger icon on the top right corner of the proposal. Upon clicking into it, the analysis items are nested within accordions.
-                  </p>
-                  <div class="case-study__embed case-study__embed--wide">
-                    <iframe
-                      title="Iteration 4 hamburger menu navigation — interactive prototype"
-                      src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2Fgetuxis2oFrGsAmMRmIqg4%2FOmni---1.0%3Fnode-id%3D2-15065%26scaling%3Dscale-down-width%26content-scaling%3Dfixed%26starting-point-node-id%3D2%253A15087%26page-id%3D2%253A14913"
-                      allowfullscreen
-                      loading="lazy"
-                    ></iframe>
-                  </div>
-                  <p class="case-study__embed-link">
-                    <a
-                      href="https://www.figma.com/proto/getuxis2oFrGsAmMRmIqg4/Omni---1.0?node-id=2-15065&amp;scaling=scale-down-width&amp;content-scaling=fixed&amp;starting-point-node-id=2%3A15087&amp;page-id=2%3A14913"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Open clickable prototype
-                    </a>
-                  </p>
-                  <div class="case-study__stat-grid">
-                    <div class="case-study__stat">
-                      <p class="case-study__stat-label">Direct success rate</p>
-                      <p class="case-study__stat-value">47%</p>
-                    </div>
-                    <div class="case-study__stat">
-                      <p class="case-study__stat-label">Indirect success rate</p>
-                      <p class="case-study__stat-value">52.9%</p>
-                    </div>
-                  </div>
-                  <div class="case-study__insights">
-                    <h4 class="case-study__insights-title">Quotes and observations</h4>
-                    <div class="case-study__insight">
-                      <p class="case-study__insight-quote">
-                        “Says ‘Proposal’ and there’s 2 little dashes — I kinda guessed on that. Look at ‘Advisor Fees’ and the ‘Fee Breakdown’ is right there.”
-                      </p>
-                      <p class="case-study__insight-note">
-                        Wasn’t easy to see where the nav bar is — a lot of apps use 3 dashes on the upper left. User took 15–20 seconds to find it.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <h3 class="case-study__subsection case-study__subsection--follow">Analysis Items Research</h3>
-
-            <div class="case-study__analysis-lead">
+            <section class="case-study__section" id="overview">
+              <figure class="case-study__hero-video case-study__hero-video--section" aria-label="Digital financial proposal product demo">
+                <video
+                  src="../assets/case-studies/capintel/proposal-demo.mp4?v=4"
+                  poster="../assets/case-studies/capintel/works-pop/overview.png?v=3"
+                  autoplay
+                  muted
+                  defaultmuted
+                  loop
+                  playsinline
+                  webkit-playsinline
+                  preload="auto"
+                  disablepictureinpicture
+                  disableremoteplayback
+                ></video>
+              </figure>
+              <h2 class="case-study__overview-headline">
+                What if financial proposals felt as clear and interactive as the advice behind them?
+              </h2>
               <div class="case-study__stat-grid">
                 <div class="case-study__stat">
-                  <p class="case-study__stat-label">Analysis items in the proposal</p>
-                  <p class="case-study__stat-value">~30</p>
+                  <p class="case-study__stat-label">Role</p>
+                  <p class="case-study__stat-value case-study__stat-value--text">Product designer</p>
+                </div>
+                <div class="case-study__stat">
+                  <p class="case-study__stat-label">Timeline</p>
+                  <p class="case-study__stat-value case-study__stat-value--text">2021–2022</p>
+                </div>
+                <div class="case-study__stat">
+                  <p class="case-study__stat-label">Scope</p>
+                  <p class="case-study__stat-value case-study__stat-value--text">UX · UI · Research</p>
                 </div>
               </div>
-
-              <p class="case-study__analysis-consider-label">Things to consider for each:</p>
-              <ul class="case-study__analysis-considerations">
-                <li>
-                  <strong>Visual design</strong> — each analysis item is its own entity; which chart type or visualization best fits its data.
-                </li>
-                <li>
-                  <strong>Interactions</strong> — what the user can interact with inside each analysis item.
-                </li>
-                <li>
-                  <strong>Responsiveness</strong> — how each module adapts across desktop, tablet, and mobile.
-                </li>
-              </ul>
-
               <p>
-                These 2 examples show my design process ahead of the Hi-Fi mockup phase, guided by the 3 considerations above:
+                Capintel helps advisors explain investments to clients. This project replaced long PDF proposals with a
+                responsive, modular web experience advisors can tailor, brand, and walk through live.
               </p>
-
-              <div class="case-study__example-pills" aria-label="Example analysis items">
-                <a class="case-study__example-pill" href="#risk-reward-analysis">Risk reward analysis</a>
-                <a class="case-study__example-pill" href="#fixed-income-credit-quality">Fixed income credit quality</a>
-              </div>
-            </div>
-
-            <div class="case-study__module" id="risk-reward-analysis">
-              <h4 class="case-study__module-title">Risk reward analysis</h4>
-
-              <p class="case-study__module-eyebrow">Simple definition</p>
-              <p class="case-study__module-def">
-                Compares an investment’s potential losses against its potential profit.
-              </p>
-              <p class="case-study__module-note">
-                Modeled on the scatterplot format used in current PDF proposals.
-              </p>
-
-              <p class="case-study__module-label">Key interactions:</p>
-              <ul class="case-study__module-list">
-                <li>
-                  <strong>Hover tooltip</strong>
-                  <span> — shows a data point’s details on hover.</span>
-                </li>
-                <li>
-                  <strong>Time selector</strong>
-                  <span> — filters the chart to a specific timeframe.</span>
-                </li>
-                <li>
-                  <strong>Portfolio selector</strong>
-                  <span> — switches which portfolio’s data is shown.</span>
-                </li>
-              </ul>
-
-              <p class="case-study__module-note case-study__module-note--body">
-                In terms of creating responsive designs/lo-fi wireframes, different behaviours are considered as they accommodate to different screen sizes.
-              </p>
-
-              <figure class="case-study__module-figure">
-                <img
-                  src="../assets/case-studies/capintel/rra-wireframe.png?v=scatterplot"
-                  alt="Risk/Reward Analysis scatterplot with time selector, portfolio legend, and hover tooltip showing Std and Return"
-                  width="850"
-                  height="425"
+              <div class="case-study__embed">
+                <iframe
+                  title="Digital financial proposal — interactive prototype"
+                  src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2FjicywUrS1fd47YR7cnMnyE%2FMVP%3Fnode-id%3D2-12929%26scaling%3Dscale-down-width%26page-id%3D0%253A1"
+                  allowfullscreen
                   loading="lazy"
-                />
-                <figcaption>
-                  Return plotted against standard deviation, with the interactions above applied.
-                </figcaption>
-              </figure>
-            </div>
-
-            <p class="case-study__group-title case-study__group-title--underlined">1st Test: Hover Tooltip Interaction</p>
-            <div class="case-study__accordions" data-case-study-disclosures>
-              <div class="case-study__accordion">
-                <button
-                  type="button"
-                  class="case-study__accordion-summary"
-                  aria-expanded="false"
-                  aria-controls="rra-tooltip-panel-1"
-                >
-                  Iteration 1
-                </button>
-                <div class="case-study__accordion-body" id="rra-tooltip-panel-1" hidden>
-                  <p>
-                    One of the interactions (other than the time selector and portfolio selector) – the hover tooltip – allows the user to see more detailed info about the data point once hovered over.
-                  </p>
-                  <figure class="case-study__card-figure case-study__card-figure--bare">
-                    <img
-                      src="../assets/case-studies/capintel/rra-tooltip-1.png?v=solid-tooltip"
-                      alt="Hover tooltip with solid dark background on Risk/Reward Analysis scatterplot"
-                      width="558"
-                      height="473"
-                      loading="lazy"
-                    />
-                  </figure>
-                  <div class="case-study__insights">
-                    <h4 class="case-study__insights-title">Quotes and observations</h4>
-                    <div class="case-study__insight">
-                      <p class="case-study__insight-quote">
-                        “I prefer that the value is shown with a solid background, differentiating it from the data within the scatterplot more clearly.”
-                      </p>
-                    </div>
-                  </div>
-                </div>
+                ></iframe>
               </div>
-
-              <div class="case-study__accordion">
-                <button
-                  type="button"
-                  class="case-study__accordion-summary"
-                  aria-expanded="false"
-                  aria-controls="rra-tooltip-panel-2"
+              <p class="case-study__embed-link">
+                <a
+                  href="https://www.figma.com/proto/jicywUrS1fd47YR7cnMnyE/MVP?node-id=2-12929&amp;scaling=scale-down-width&amp;page-id=0%3A1"
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  Iteration 2
-                </button>
-                <div class="case-study__accordion-body" id="rra-tooltip-panel-2" hidden>
-                  <p>
-                    This iteration highlights the data point upon hover and the data info sits on the grid of the scatterplot without a background fill.
-                  </p>
-                  <figure class="case-study__card-figure case-study__card-figure--bare">
-                    <img
-                      src="../assets/case-studies/capintel/rra-tooltip-2.png?v=open-tooltip"
-                      alt="Hover highlight with data labels on the scatterplot grid without a filled tooltip"
-                      width="558"
-                      height="473"
-                      loading="lazy"
-                    />
-                  </figure>
-                  <div class="case-study__insights">
-                    <h4 class="case-study__insights-title">Quotes and observations</h4>
-                    <div class="case-study__insight">
-                      <p class="case-study__insight-quote">
-                        “I prefer this one as it has the big green dot which stands out and makes the image/chart more clear.”
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="case-study__decision">
-              <p class="case-study__decision-label">Decision</p>
-              <p class="case-study__decision-title">
-                Both Iteration 1 and Iteration 2 move forward to the next design phase.
+                  Open clickable prototype
+                </a>
               </p>
-              <p class="case-study__decision-label">Based on user preference</p>
-              <ul class="case-study__decision-list">
-                <li>Highlight the data point on hover</li>
-                <li>Solid background on the hover tooltip, for legibility</li>
-              </ul>
-            </div>
+            </section>
 
-            <p class="case-study__group-title case-study__group-title--underlined">
-              Test 2: Different Behaviours of Smaller Screen Sizes (Tablets/Phones) – Responsive Design
-            </p>
-            <div class="case-study__accordions" data-case-study-disclosures>
-              <div class="case-study__accordion case-study__accordion--recommended">
-                <button
-                  type="button"
-                  class="case-study__accordion-summary"
-                  aria-expanded="false"
-                  aria-controls="rra-responsive-panel-1"
-                >
-                  <span class="case-study__accordion-summary-text">
-                    Iteration 1
-                    <span class="case-study__card-badge case-study__card-badge--recommended">Chosen iteration</span>
-                  </span>
-                </button>
-                <div class="case-study__accordion-body" id="rra-responsive-panel-1" hidden>
-                  <p>
-                    In this iteration for smaller screen sizes, in order to accommodate more data points with a smaller screen, intervals are bumped up from 1 to 2 in order to show/fit all data in the scatterplot.
-                  </p>
-                  <figure class="case-study__card-figure case-study__card-figure--bare">
-                    <img
-                      src="../assets/case-studies/capintel/rra-responsive-1.png?v=intervals"
-                      alt="Smaller screen Risk/Reward chart with axis intervals increased to fit all data"
-                      width="558"
-                      height="473"
-                      loading="lazy"
-                    />
-                  </figure>
-                  <div class="case-study__insights">
-                    <h4 class="case-study__insights-title">Quotes and observations</h4>
-                    <div class="case-study__insight">
-                      <p class="case-study__insight-quote">
-                        “I prefer this chart because I want all the info available by not having to do dig into the chart to do more work to see what I want to see.”
-                      </p>
-                    </div>
-                    <div class="case-study__insight">
-                      <p class="case-study__insight-quote">
-                        “I like the doubled intervals as it allows me to see the whole graph without having to move the screen.”
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="case-study__accordion">
-                <button
-                  type="button"
-                  class="case-study__accordion-summary"
-                  aria-expanded="false"
-                  aria-controls="rra-responsive-panel-2"
-                >
-                  Iteration 2
-                </button>
-                <div class="case-study__accordion-body" id="rra-responsive-panel-2" hidden>
-                  <p>
-                    In this iteration, intervals remain the same, but the interaction of dragging across the screen to view more data points is created to fit more data.
-                  </p>
-                  <figure class="case-study__card-figure case-study__card-figure--bare">
-                    <img
-                      src="../assets/case-studies/capintel/rra-responsive-2.png?v=drag"
-                      alt="Smaller screen Risk/Reward chart with drag interaction to pan across data"
-                      width="558"
-                      height="473"
-                      loading="lazy"
-                    />
-                  </figure>
-                  <div class="case-study__insights">
-                    <h4 class="case-study__insights-title">Quotes and observations</h4>
-                    <div class="case-study__insight">
-                      <p class="case-study__insight-quote">
-                        “I think giving the user more control as in this chart just makes it more confusing because now there is a unique interface element that the user has to understand to consume the information rather than just making sense of a single presentation.”
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <p class="case-study__card-result case-study__card-result--wide">
-              Iteration 1 is brought into the next design phase – people prefer scaling the scatterplot by bumping up the intervals rather than dragging across the screen to view more values.
-            </p>
-
-            <div class="case-study__module case-study__module--considerations" id="fixed-income-credit-quality">
-              <h4 class="case-study__module-title">Fixed income credit quality</h4>
-
-              <p class="case-study__module-eyebrow">Simple definition</p>
-              <p class="case-study__module-def">
-                A measurement of an individual’s or company’s creditworthiness, indicating credit risk. One of the principal criteria for judging the investment quality of a bond or fixed income product.
+            <section class="case-study__section" id="the-problem">
+              <h2>The Problem</h2>
+              <p>
+                Advisors relied on static PDFs that were hard to navigate in meetings, expensive to customize, and full
+                of dense charts clients struggled to read. We needed a digital proposal that could ship in modules,
+                respect compliance, and still feel premium in the room.
               </p>
-
-              <p class="case-study__module-label">Design considerations:</p>
-              <ul class="case-study__module-list">
-                <li>
-                  <strong>Credit rating tiers</strong>
-                  <span> — which chart type best displays these groupings.</span>
-                  <ul class="case-study__module-sublist">
-                    <li>
-                      <strong>High quality</strong>
-                      <span> — AAA, AA</span>
-                    </li>
-                    <li>
-                      <strong>Medium quality</strong>
-                      <span> — A, BBB</span>
-                    </li>
-                    <li>
-                      <strong>Low quality (junk)</strong>
-                      <span> — BB, B, CCC and below</span>
-                    </li>
-                  </ul>
-                </li>
-                <li>
-                  <strong>Portfolio composition</strong>
-                  <span> — how to show each portfolio’s percentage breakdown across rating tiers in the chosen chart type.</span>
-                </li>
-              </ul>
-            </div>
-
-            <p class="case-study__group-title case-study__group-title--underlined">2 Different Iterations of Showing Fixed Income Credit Quality</p>
-            <div class="case-study__accordions" data-case-study-disclosures>
-              <div class="case-study__accordion case-study__accordion--recommended">
-                <button
-                  type="button"
-                  class="case-study__accordion-summary"
-                  aria-expanded="false"
-                  aria-controls="ficq-iter-panel-1"
-                >
-                  <span class="case-study__accordion-summary-text">
-                    Iteration 1
-                    <span class="case-study__card-badge case-study__card-badge--recommended">Chosen iteration</span>
-                  </span>
-                </button>
-                <div class="case-study__accordion-body" id="ficq-iter-panel-1" hidden>
-                  <p>
-                    In this first iteration, each individual investment portfolio is displayed in a vertical stacked bar chart (with each block in the bar representing a percentage of the credit quality that is in that portfolio – e.g., there is 17% of AAA rated fixed income product(s) in Roy’s Off Book Portfolio). A legend is included to differentiate the colour-coded ratings in the bars.
-                  </p>
-                  <figure class="case-study__card-figure case-study__card-figure--bare">
-                    <img
-                      src="../assets/case-studies/capintel/ficq-iter-1.png?v=nobox6"
-                      alt="Stacked bar chart showing Fixed Income Credit Quality by portfolio"
-                      width="974"
-                      height="415"
-                      loading="lazy"
-                    />
-                  </figure>
-                  <div class="case-study__stat-grid">
-                    <div class="case-study__stat">
-                      <p class="case-study__stat-label">Better at showing distribution</p>
-                      <p class="case-study__stat-value">60%</p>
-                    </div>
-                    <div class="case-study__stat">
-                      <p class="case-study__stat-label">Better at comparing portfolios</p>
-                      <p class="case-study__stat-value">55%</p>
-                    </div>
-                  </div>
-                  <div class="case-study__insights">
-                    <h4 class="case-study__insights-title">Quotes and observations</h4>
-                    <div class="case-study__insight">
-                      <p class="case-study__insight-quote">
-                        “Its easier to see quickly the differences in percentages with this one.”
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="case-study__accordion">
-                <button
-                  type="button"
-                  class="case-study__accordion-summary"
-                  aria-expanded="false"
-                  aria-controls="ficq-iter-panel-2"
-                >
-                  Iteration 2
-                </button>
-                <div class="case-study__accordion-body" id="ficq-iter-panel-2" hidden>
-                  <p>
-                    In the second iteration, each credit rating of a portfolio is represented by an individual colour-coded bar chart (instead of a single stacked bar chart as in the last example). Similar to the last iteration, a legend is included to differentiate the colour-coded bars.
-                  </p>
-                  <figure class="case-study__card-figure case-study__card-figure--bare">
-                    <img
-                      src="../assets/case-studies/capintel/ficq-iter-2.png?v=nobox6"
-                      alt="Grouped bar chart showing Fixed Income Credit Quality by portfolio"
-                      width="968"
-                      height="461"
-                      loading="lazy"
-                    />
-                  </figure>
-                  <div class="case-study__insights">
-                    <h4 class="case-study__insights-title">Quotes and observations</h4>
-                    <div class="case-study__insight">
-                      <p class="case-study__insight-quote">
-                        “I prefer the 1st iteration because the percentages are explicitly written inside each bar which are quicker to read than matching values against the vertical axis.”
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="case-study__findings">
-              <p class="case-study__findings-title">Main Research Findings</p>
+              <h3 class="case-study__subsection">Pain points</h3>
               <ul class="case-study__list">
                 <li>
-                  People who have seen this type of data before understand what it’s showing – they’re usually shown in this format on the platform they’re using as well
-                  <blockquote class="case-study__quote">
-                    “Yes, I have seen these charts before in my online investments, though I have not taken much time to look at them. The 1st chart/iteration is similar to how I see bond ratings broken down; I think these charts are trying to show me credit quality broken down by portfolio type, and within each type, the risk profile of investments.”
-                  </blockquote>
+                  <strong>PDFs do not scale</strong> — flipping through dozens of pages breaks the flow of a client
+                  conversation.
                 </li>
                 <li>
-                  Users may read the breakdown as amount allocation rather than credit ratings.
-                  <p class="case-study__finding-action">
-                    <strong>Action</strong> — add a description of what the credit ratings mean, and clarify that portfolios are not funds.
-                  </p>
-                  <blockquote class="case-study__quote">
-                    “I think that they are telling me the breakdown of the fixed income portion of my investments and telling me the amounts in each fund category. I think that this is a snapshot of all my wealth. Personal being saving accounts and then broken down by type of fund. Environmental, high returns, etc… tell me which types of investments I have.”
-                  </blockquote>
+                  <strong>One size fits nobody</strong> — advisors need control over what clients see without rebuilding
+                  the whole document.
                 </li>
                 <li>
-                  Open question: how to explain what “fixed income” includes.
-                  <ul class="case-study__finding-options">
-                    <li><strong>Option A</strong> — a general explanation of what fixed income includes.</li>
-                    <li><strong>Option B</strong> — a breakdown of fixed income investment types within the portfolio.</li>
-                  </ul>
+                  <strong>Finance is jargon-heavy</strong> — the same analysis can overwhelm less literate clients unless
+                  the interface guides them.
                 </li>
               </ul>
-            </div>
+              <p>
+                <strong>Key insight:</strong> navigation and modular analysis blocks mattered as much as the charts
+                themselves — advisors asked first for “how do I jump to the section I need?” not “how do I restyle a bar
+                chart.”
+              </p>
+            </section>
 
-            <h3 class="case-study__subsection case-study__subsection--follow">Research Across Analysis Items</h3>
-            <div class="case-study__accordions" data-case-study-accordions>
-              <details class="case-study__accordion">
-                <summary class="case-study__accordion-summary">Portfolio Holdings Summary</summary>
-                <div class="case-study__accordion-body">
-                  <div class="case-study__research-test">
-                    <h4 class="case-study__research-test-title">Test 1 — Fund flow</h4>
-                    <p class="case-study__research-test-desc">
-                      How easily users can locate a fund’s data within a portfolio.
-                    </p>
-                    <div
-                      class="case-study__carousel"
-                      data-case-study-carousel
-                      aria-roledescription="carousel"
-                      aria-label="Fund flow interaction states"
-                    >
-                      <div class="case-study__carousel-toolbar">
-                        <p class="case-study__carousel-label" data-carousel-label>Default</p>
-                        <div class="case-study__carousel-controls">
-                          <button
-                            type="button"
-                            class="case-study__carousel-btn"
-                            data-carousel-prev
-                            aria-label="Previous slide"
-                          >
-                            <span aria-hidden="true">←</span>
-                          </button>
-                          <div class="case-study__carousel-dots" data-carousel-dots></div>
-                          <button
-                            type="button"
-                            class="case-study__carousel-btn"
-                            data-carousel-next
-                            aria-label="Next slide"
-                          >
-                            <span aria-hidden="true">→</span>
-                          </button>
-                        </div>
-                      </div>
-                      <div class="case-study__carousel-viewport">
-                        <ul class="case-study__carousel-track">
-                          <li class="case-study__carousel-slide is-active" data-label="Default">
-                            <figure class="case-study__card-figure case-study__card-figure--bare">
-                              <img
-                                src="../assets/case-studies/capintel/phs-flow-default.png?v=1"
-                                alt="Default: portfolio holdings summary with empty insights panel"
-                                width="866"
-                                height="559"
-                                loading="lazy"
-                              />
-                            </figure>
-                          </li>
-                          <li class="case-study__carousel-slide" data-label="Hover" hidden>
-                            <figure class="case-study__card-figure case-study__card-figure--bare">
-                              <img
-                                src="../assets/case-studies/capintel/phs-flow-hover.png?v=1"
-                                alt="Hover: highlighting a holding in the list"
-                                width="866"
-                                height="559"
-                                loading="lazy"
-                              />
-                            </figure>
-                          </li>
-                          <li class="case-study__carousel-slide" data-label="Click" hidden>
-                            <figure class="case-study__card-figure case-study__card-figure--bare">
-                              <img
-                                src="../assets/case-studies/capintel/phs-flow-click.png?v=1"
-                                alt="Click: selected fund shows weight and trend line over time"
-                                width="866"
-                                height="559"
-                                loading="lazy"
-                              />
-                            </figure>
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
-                    <p class="case-study__research-test-caption">
-                      3-screen flow: default portfolio view → hover a fund → click to see its weight and a trend line over time.
-                    </p>
-                    <div class="case-study__stat case-study__stat--inline">
-                      <p class="case-study__stat-label">Found it easy to get to fund data by clicking the fund name</p>
-                      <p class="case-study__stat-value">85%</p>
-                      <p class="case-study__stat-sub">17 of 20 users</p>
-                    </div>
-                  </div>
+            <section class="case-study__section" id="approach">
+              <h2>How we approached it</h2>
+              <p>
+                Three constraints shaped every decision: compliance review for financial content, engineering capacity
+                (reuse existing chart components where possible), and aggressive delivery timelines. That pushed us
+                toward a <strong>modular, shippable system</strong> instead of a single bespoke page.
+              </p>
+              <h3 class="case-study__subsection">Navigation research</h3>
+              <p>
+                We tested four sidebar patterns with advisors. Grouping analysis items under clear categories — with
+                nested accordions to save space — won a <strong>100% direct success rate</strong> in usability tasks and
+                beat flat scroll menus for finding items like “Top 5 Country Allocations.”
+              </p>
+              <h3 class="case-study__subsection case-study__subsection--follow">How might we keep proposals legible on any device?</h3>
+              <p>
+                Each analysis module (risk, drawdown, allocations, and more) was designed as its own responsive unit with
+                shared patterns for tooltips, comparisons, and progressive disclosure — so engineering could ship in
+                slices without redesigning the shell every time.
+              </p>
+            </section>
 
-                  <div class="case-study__research-test">
-                    <h4 class="case-study__research-test-title">Test 2 — Chart vs. table</h4>
-                    <p class="case-study__research-test-desc">
-                      Whether users prefer viewing fund distribution entirely in charts, or part table and part chart.
-                    </p>
-                    <div class="case-study__research-options">
-                      <div class="case-study__research-option case-study__research-option--chosen">
-                        <span class="case-study__research-option-icon" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6">
-                            <circle cx="12" cy="12" r="8" />
-                            <path d="M12 4a8 8 0 0 1 8 8h-8V4z" fill="currentColor" stroke="none" opacity="0.35" />
-                          </svg>
-                        </span>
-                        <p>
-                          <strong>Iteration A</strong>
-                          <span class="case-study__card-badge case-study__card-badge--recommended">Chosen iteration</span>
-                          — donut chart for fund breakdown, line chart for weight over time.
-                        </p>
-                        <figure class="case-study__card-figure case-study__card-figure--bare">
-                          <img
-                            src="../assets/case-studies/capintel/phs-iter-a.png?v=1"
-                            alt="Iteration A: Portfolio Holdings Summary with donut chart and line chart"
-                            width="866"
-                            height="559"
-                            loading="lazy"
-                          />
-                        </figure>
-                      </div>
-                      <div class="case-study__research-option">
-                        <span class="case-study__research-option-icon" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6">
-                            <rect x="4" y="5" width="16" height="14" rx="1.5" />
-                            <path d="M4 10h16M4 14h16M10 5v14" />
-                          </svg>
-                        </span>
-                        <p>
-                          <strong>Iteration B</strong> — table for weight over time, donut chart plus value summary.
-                        </p>
-                        <figure class="case-study__card-figure case-study__card-figure--bare">
-                          <img
-                            src="../assets/case-studies/capintel/phs-iter-b.png?v=1"
-                            alt="Iteration B: Portfolio Holdings Summary with table and donut chart"
-                            width="866"
-                            height="507"
-                            loading="lazy"
-                          />
-                        </figure>
-                      </div>
-                    </div>
-                    <div class="case-study__stat case-study__stat--inline">
-                      <p class="case-study__stat-label">Prefer all charts (Iteration A)</p>
-                      <p class="case-study__stat-value">75%</p>
-                      <p class="case-study__stat-sub">15 of 20 users</p>
-                    </div>
-                    <blockquote class="case-study__quote">
-                      “I think iteration A looks cleaner and easier to read. It also gives you a quick visual representation of performance compared to numbers on a table.”
-                    </blockquote>
-                  </div>
+            <section class="case-study__section" id="the-design">
+              <h2>The design</h2>
+              <p>
+                The MVP shipped with <strong>10 analysis modules</strong> in the core proposal flow, with room to grow.
+                Below are representative screens from the shipped experience.
+              </p>
+
+              <figure class="case-study__media case-study__card-figure--solo">
+                <div class="case-study__card-figure case-study__card-figure--bare">
+                  <img
+                    src="../assets/case-studies/capintel/works-pop/overview.png?v=3"
+                    alt="Digital proposal overview with sidebar navigation"
+                    width="1200"
+                    height="900"
+                    loading="lazy"
+                  />
                 </div>
-              </details>
+                <figcaption class="case-study__figcaption">Proposal overview and navigation</figcaption>
+              </figure>
 
-              <details class="case-study__accordion">
-                <summary class="case-study__accordion-summary">Drawdown Details</summary>
-                <div class="case-study__accordion-body">
-                  <p>
-                    Drawdown is an investment term that refers to the decline in value of a single investment or an investment portfolio from a relative peak value to a relative trough. The Drawdown Details table includes metrics like maximum decline, months of decline, peak date, valley date, and recovery time.
-                  </p>
-                  <div class="case-study__research-test">
-                    <h4 class="case-study__research-test-title">Test 1 — Chart vs. chart + table</h4>
-                    <p class="case-study__research-test-desc">
-                      Whether users prefer drawdown analysis as a chart alone, or as drawdown details that combine the analysis chart with a metrics table.
-                    </p>
-                    <div class="case-study__research-options">
-                      <div class="case-study__research-option">
-                        <p>
-                          <strong>Iteration A</strong> — Drawdown Analysis chart only.
-                        </p>
-                        <figure class="case-study__card-figure case-study__card-figure--bare">
-                          <img
-                            src="../assets/case-studies/capintel/dd-iter-chart.png?v=nobox3"
-                            alt="Iteration A: Drawdown Analysis chart only"
-                            width="977"
-                            height="408"
-                            loading="lazy"
-                          />
-                        </figure>
-                      </div>
-                      <div class="case-study__research-option case-study__research-option--chosen">
-                        <p>
-                          <strong>Iteration B</strong>
-                          <span class="case-study__card-badge case-study__card-badge--recommended">Chosen iteration</span>
-                          — Drawdown Details: analysis chart + metrics table.
-                        </p>
-                        <figure class="case-study__card-figure case-study__card-figure--bare">
-                          <img
-                            src="../assets/case-studies/capintel/dd-iter-table.png?v=nobox3"
-                            alt="Iteration B: Drawdown Details with analysis chart and metrics table"
-                            width="787"
-                            height="975"
-                            loading="lazy"
-                          />
-                        </figure>
-                      </div>
-                    </div>
-                    <div class="case-study__stat case-study__stat--inline">
-                      <p class="case-study__stat-label">Preferred table and chart together</p>
-                      <p class="case-study__stat-value">80%</p>
-                      <p class="case-study__stat-sub">16 of 20 users</p>
-                    </div>
-                    <p class="case-study__card-result">
-                      Users preferred interactivity within the table and favored the table being placed above the chart. Decisions included showing drawdown details by default, placing the table at the top, and adding info icons for terminology.
-                    </p>
-                  </div>
-
-                  <div class="case-study__research-test">
-                    <h4 class="case-study__research-test-title">Test 2 — Table–chart interactivity</h4>
-                    <p class="case-study__research-test-desc">
-                      Whether users preferred interactivity that links the metrics table to the chart (selecting a value highlights the matching point), and what they said about it.
-                    </p>
-                    <figure class="case-study__card-figure case-study__card-figure--bare">
-                      <img
-                        src="../assets/case-studies/capintel/dd-iter-interact.png?v=1"
-                        alt="Drawdown Details interactivity: selecting Max Drawdown in the table highlights the matching point on the chart with a tooltip"
-                        width="780"
-                        height="975"
-                        loading="lazy"
-                      />
-                    </figure>
-                    <div class="case-study__card-result">
-                      <p>
-                        Majority of users prefer having the interactivity on the table as it helps them to:
-                      </p>
-                      <ul class="case-study__takeaway-list">
-                        <li>Focus on a single portfolio for analysis</li>
-                        <li>Know exactly what it hit on the chart and when</li>
-                        <li>
-                          See the exact period for the activity on the chart — when the decline starts and ends
-                        </li>
-                        <li>Also prefer seeing the table above the chart</li>
-                      </ul>
-                    </div>
-                  </div>
+              <figure class="case-study__media case-study__card-figure--solo">
+                <div class="case-study__card-figure case-study__card-figure--bare">
+                  <img
+                    src="../assets/case-studies/capintel/works-pop/risk-profile.png?v=3"
+                    alt="Risk profile analysis module"
+                    width="1200"
+                    height="900"
+                    loading="lazy"
+                  />
                 </div>
-              </details>
+                <figcaption class="case-study__figcaption">Risk profile analysis</figcaption>
+              </figure>
 
-              <details class="case-study__accordion">
-                <summary class="case-study__accordion-summary">Overview</summary>
-                <div class="case-study__accordion-body">
-                  <p>
-                    Overview is a summary of the investor client’s entire investment portfolio – showing all the portfolios he/she has and their performance over time (based on increase/decrease on percentage) on a line chart.
-                  </p>
-                  <div class="case-study__research-test">
-                    <h4 class="case-study__research-test-title">Iteration 1 — Line chart</h4>
-                    <p class="case-study__research-test-desc">
-                      Performance over time shown as a multi-portfolio line chart.
-                    </p>
-                    <figure class="case-study__card-figure case-study__card-figure--bare">
-                      <img
-                        src="../assets/case-studies/capintel/overview-iter-1.png?v=1"
-                        alt="Iteration 1: Overview line chart comparing portfolio performance over time"
-                        width="896"
-                        height="465"
-                        loading="lazy"
-                      />
-                    </figure>
-                    <div class="case-study__stat case-study__stat--inline">
-                      <p class="case-study__stat-label">Prefer line chart over bar chart</p>
-                      <p class="case-study__stat-value">55%</p>
-                      <p class="case-study__stat-sub">11 of 20 users</p>
-                    </div>
-                    <div class="case-study__card-result">
-                      <ul class="case-study__takeaway-list">
-                        <li>
-                          Colour coding the lines for their respective portfolios helps users interpret the info on the chart at a glance
-                        </li>
-                        <li>
-                          Depends on how many lines/portfolios we’re comparing before it gets cluttered
-                        </li>
-                        <li>
-                          Prefer to be able to hover over any point to show the info rather than just one of the points
-                        </li>
-                        <li>
-                          Some people don’t know what’s being shown — we can perhaps give them more context by including the x and y axis on the chart itself
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div class="case-study__research-test">
-                    <div class="case-study__research-option case-study__research-option--chosen">
-                      <p>
-                        <strong>Iteration 2</strong>
-                        <span class="case-study__card-badge case-study__card-badge--recommended">Chosen iteration</span>
-                        — Bar chart: performance over time as a grouped bar chart, so positive and negative growth are easier to distinguish.
-                      </p>
-                      <figure class="case-study__card-figure case-study__card-figure--bare">
-                        <img
-                          src="../assets/case-studies/capintel/overview-iter-2.png?v=nobg2"
-                          alt="Iteration 2: Overview bar chart comparing portfolio performance over time"
-                          width="884"
-                          height="453"
-                          loading="lazy"
-                        />
-                      </figure>
-                      <div class="case-study__result-stack">
-                        <div class="case-study__stat case-study__stat--inline">
-                          <p class="case-study__stat-label">Prefer bar chart over line chart</p>
-                          <p class="case-study__stat-value">45%</p>
-                          <p class="case-study__stat-sub">9 of 20 users</p>
-                        </div>
-                        <div class="case-study__card-result">
-                          <ul class="case-study__takeaway-list">
-                            <li>Nice that the bar chart shows negative growth</li>
-                            <li>
-                              Some users appreciate seeing individual values upon hover; others prefer the 1st tooltip where multiple portfolios are shown for ease of comparison
-                            </li>
-                            <li>
-                              Looks cleaner and the values more distinguishable because the bars don’t overlap like the lines do for the line chart
-                            </li>
-                            <li>
-                              But bar charts are harder to compare multiple portfolios over time periods compared to the line chart
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+              <figure class="case-study__media case-study__card-figure--solo">
+                <div class="case-study__card-figure case-study__card-figure--bare">
+                  <img
+                    src="../assets/case-studies/capintel/works-pop/drawdown.png?v=3"
+                    alt="Drawdown analysis module"
+                    width="1200"
+                    height="900"
+                    loading="lazy"
+                  />
                 </div>
-              </details>
+                <figcaption class="case-study__figcaption">Drawdown comparison</figcaption>
+              </figure>
 
-              <details class="case-study__accordion">
-                <summary class="case-study__accordion-summary">Risk Profile</summary>
-                <div class="case-study__accordion-body">
-                  <p>
-                    For risk profile, think of it as an assessment of your risk appetite when it comes to investing. As the name states, it is a profile of how tolerant you are for risk and the type of investor you are. On risk profile, there is a target breakdown of how an investor wants to break down their investments and their actual breakdown (e.g., across different risk finance products).
-                  </p>
-                  <div class="case-study__research-test">
-                    <div class="case-study__research-option case-study__research-option--chosen">
-                      <p>
-                        <strong>Iteration 1</strong>
-                        <span class="case-study__card-badge case-study__card-badge--recommended">Chosen iteration</span>
-                        — Show actual and target breakdown of investments visually (horizontal stacked bar chart) and in text underneath.
-                      </p>
-                      <figure class="case-study__card-figure case-study__card-figure--bare">
-                        <img
-                          src="../assets/case-studies/capintel/risk-profile-iter-1.png?v=1"
-                          alt="Iteration 1: Risk Profile with actual and target stacked bar charts and text breakdown"
-                          width="939"
-                          height="625"
-                          loading="lazy"
-                        />
-                      </figure>
-                    </div>
-                  </div>
-
-                  <div class="case-study__research-test">
-                    <h4 class="case-study__research-test-title">Iteration 2</h4>
-                    <p class="case-study__research-test-desc">
-                      Show actual and target breakdown of investments in horizontal stacked bar chart format only; only show values upon hover.
-                    </p>
-                    <figure class="case-study__card-figure case-study__card-figure--bare">
-                      <img
-                        src="../assets/case-studies/capintel/risk-profile-iter-2.png?v=1"
-                        alt="Iteration 2: Risk Profile stacked bar charts with values revealed on hover"
-                        width="939"
-                        height="576"
-                        loading="lazy"
-                      />
-                    </figure>
-                  </div>
-
-                  <p class="case-study__card-result">
-                    Based on the feedback, more users preferred to have all the values shown without hover and that’s the iteration we went with for the Hi-Fi phase.
-                  </p>
+              <figure class="case-study__media case-study__card-figure--solo">
+                <div class="case-study__card-figure case-study__card-figure--bare">
+                  <img
+                    src="../assets/case-studies/capintel/works-pop/asset-allocation.png?v=3"
+                    alt="Asset allocation analysis module"
+                    width="1200"
+                    height="900"
+                    loading="lazy"
+                  />
                 </div>
-              </details>
+                <figcaption class="case-study__figcaption">Asset allocation</figcaption>
+              </figure>
+            </section>
 
-              <details class="case-study__accordion">
-                <summary class="case-study__accordion-summary">Hypothetical Return Graph</summary>
-                <div class="case-study__accordion-body">
-                  <p>
-                    Hypothetical Return Graph shows a projected return in growth for the clients’ different investment portfolios over time.
-                  </p>
-                  <div class="case-study__research-test">
-                    <h4 class="case-study__research-test-title">Iteration 1</h4>
-                    <p class="case-study__research-test-desc">
-                      In this 1st iteration, the current value of a portfolio is being shown in the pill next to the name of the portfolio on the top header section above the chart.
-                    </p>
-                    <figure class="case-study__card-figure case-study__card-figure--bare">
-                      <img
-                        src="../assets/case-studies/capintel/hypo-iter-1.png?v=1"
-                        alt="Iteration 1: Hypothetical Return Graph with portfolio values in header pills"
-                        width="961"
-                        height="401"
-                        loading="lazy"
-                      />
-                    </figure>
-                    <div class="case-study__card-result">
-                      <ul class="case-study__takeaway-list">
-                        <li>
-                          Users prefer to see everything at a glance – both the portfolio and its current value side by side
-                        </li>
-                        <li>
-                          Users prefer seeing the y-axis showing the most recent value on the right side
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div class="case-study__research-test">
-                    <h4 class="case-study__research-test-title">Iteration 2</h4>
-                    <p class="case-study__research-test-desc">
-                      In this 2nd iteration, the current value of a portfolio is being shown on the side of the line chart under the header section.
-                    </p>
-                    <figure class="case-study__card-figure case-study__card-figure--bare">
-                      <img
-                        src="../assets/case-studies/capintel/hypo-iter-2.png?v=1"
-                        alt="Iteration 2: Hypothetical Return Graph with current values shown on the side of the chart"
-                        width="954"
-                        height="401"
-                        loading="lazy"
-                      />
-                    </figure>
-                    <div class="case-study__card-result">
-                      <ul class="case-study__takeaway-list">
-                        <li>
-                          Used to seeing the value of investment on the graph itself rather than on the top of the graph – like that it can be toggled on/off
-                        </li>
-                        <li>
-                          Current value is more prominent/obvious – value highlighted in bold colours (also more visually appealing)
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-
-                  <p class="case-study__card-result">
-                    In consideration of having more portfolios (an analysis item can show up to 6 portfolios) be shown on the chart, we decided to have the portfolio value on the top (next to the portfolio name instead of having it on the chart) to save on real estate as the number of portfolios increases on the chart.
-                  </p>
+            <section class="case-study__section" id="outcomes">
+              <h2>Outcomes</h2>
+              <p>
+                We interviewed <strong>12 financial advisors</strong> on the MVP prototype, themed findings into action
+                items, and prioritized what to build next with product and engineering.
+              </p>
+              <figure class="case-study__media case-study__card-figure--solo">
+                <div class="case-study__card-figure case-study__card-figure--bare">
+                  <img
+                    src="../assets/case-studies/capintel/advisor-needs.png?v=1"
+                    alt="Advisor needs prioritization across ten action items"
+                    width="1024"
+                    height="388"
+                    loading="lazy"
+                  />
                 </div>
-              </details>
-
-              <details class="case-study__accordion">
-                <summary class="case-study__accordion-summary">Drawdown Analysis</summary>
-                <div class="case-study__accordion-body">
-                  <p>
-                    Drawdown is an investment term that refers to the decline in value of a single investment or an investment portfolio from a relative peak value to a relative trough. Drawdown Analysis is the counterpart module to Drawdown Details.
-                  </p>
-                  <div class="case-study__research-test">
-                    <div class="case-study__research-option case-study__research-option--chosen">
-                      <p>
-                        <strong>Iteration 1</strong>
-                        <span class="case-study__card-badge case-study__card-badge--recommended">Chosen iteration</span>
-                        — Drawdown is shown in a line chart format (declines are shown as troughs) and indicates a dip (maximum decline). If there are multiple portfolios shown, one gets overlapped over the other – specific values are shown upon hover.
-                      </p>
-                      <figure class="case-study__card-figure case-study__card-figure--bare">
-                        <img
-                          src="../assets/case-studies/capintel/dda-iter-1.png?v=1"
-                          alt="Iteration 1: Drawdown Analysis line chart with overlapping portfolios and hover values"
-                          width="936"
-                          height="376"
-                          loading="lazy"
-                        />
-                      </figure>
-                      <div class="case-study__card-result">
-                        <ul class="case-study__takeaway-list">
-                          <li>
-                            Makes more sense for people because this design shows every data point so you can actually see the trend over time – the other one doesn’t show the daily volatility which is important for some users
-                          </li>
-                          <li>
-                            People like that the data is oriented downwards rather than upwards (which is more intuitive than the other one orienting the negative values upwards)
-                          </li>
-                          <li>Easy to compare overall trend seeing continuous data over time</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="case-study__research-test">
-                    <h4 class="case-study__research-test-title">Iteration 2</h4>
-                    <p class="case-study__research-test-desc">
-                      In this iteration, investment declines are shown in bar chart format – with each colour coded bar representing a portfolio.
-                    </p>
-                    <figure class="case-study__card-figure case-study__card-figure--bare">
-                      <img
-                        src="../assets/case-studies/capintel/dda-iter-2.png?v=1"
-                        alt="Iteration 2: Drawdown Analysis bar chart with colour-coded portfolios"
-                        width="936"
-                        height="344"
-                        loading="lazy"
-                      />
-                    </figure>
-                    <div class="case-study__card-result">
-                      <ul class="case-study__takeaway-list">
-                        <li>
-                          Bar charts – easier to read and data not muddled/overlapped together like the 1st design (easier to compare the data)
-                        </li>
-                        <li>
-                          Some users are not used to seeing the line chart – bar charts are simpler and more familiar for them
-                        </li>
-                        <li>Side by side nature allows for easy comparison</li>
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div class="case-study__card-result case-study__decision-takeaway">
-                    <p class="case-study__decision-takeaway-lead">
-                      Went with iteration 1 (line chart) — it best visualizes the dip for drawdown analysis (maximum decline).
-                    </p>
-                    <p class="case-study__decision-takeaway-label">Strengths:</p>
-                    <ul class="case-study__takeaway-list">
-                      <li>Downward orientation makes more sense when the chart shows negative values</li>
-                      <li>Shows trend over time, which the bar chart lacks</li>
-                      <li>Shows daily volatility, versus monthly/weekly data on the bar chart</li>
-                    </ul>
-                    <p class="case-study__decision-takeaway-label">Limitation:</p>
-                    <ul class="case-study__takeaway-list">
-                      <li>
-                        2 portfolios’ data overlap and look muddled together — harder to compare
-                      </li>
-                    </ul>
-                    <hr class="case-study__decision-takeaway-rule" />
-                    <p class="case-study__decision-takeaway-next">
-                      <strong>Next</strong> — figure out how to clearly delineate between portfolios when more than 2 are shown on the chart.
-                    </p>
-                  </div>
+                <figcaption class="case-study__figcaption">Post-interview prioritization (Need less → Need more)</figcaption>
+              </figure>
+              <div class="case-study__stat-grid">
+                <div class="case-study__stat">
+                  <p class="case-study__stat-label">MVP analysis items</p>
+                  <p class="case-study__stat-value">10</p>
                 </div>
-              </details>
-
-              <details class="case-study__accordion">
-                <summary class="case-study__accordion-summary">Assets Allocation</summary>
-                <div class="case-study__accordion-body">
-                  <p>
-                    Assets Allocation shows the investor where their investments are allocated across different products (e.g., Fixed Income, Canadian Equity, Cash, etc.) and the percentage allocated to each for each portfolio that the client/investor holds.
-                  </p>
-                  <p>
-                    <em>
-                      In the test for this analysis item, we wanted to figure out whether users understand how to get from the 1st screen (on the left – breakdown of financial product types and weight for each portfolio) to the 2nd screen (on the right – which shows a breakdown of the funds inside a financial product type (e.g., US equity)).
-                    </em>
-                  </p>
-                  <div class="case-study__research-test">
-                    <div class="case-study__research-options">
-                      <div class="case-study__research-option">
-                        <figure class="case-study__card-figure case-study__card-figure--bare">
-                          <img
-                            src="../assets/case-studies/capintel/aa-default.png?v=1"
-                            alt="Screen 1: Assets Allocation treemap comparing portfolio asset-class breakdowns"
-                            width="1024"
-                            height="738"
-                            loading="lazy"
-                          />
-                        </figure>
-                      </div>
-                      <div class="case-study__research-option">
-                        <figure class="case-study__card-figure case-study__card-figure--bare">
-                          <img
-                            src="../assets/case-studies/capintel/aa-detail.png?v=1"
-                            alt="Screen 2: Cash category detail with holdings breakdown after clicking a box"
-                            width="1024"
-                            height="750"
-                            loading="lazy"
-                          />
-                        </figure>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="case-study__card-result case-study__points-takeaway">
-                    <p class="case-study__findings-title">Major points and suggestions</p>
-                    <div class="case-study__point">
-                      <p class="case-study__point-title"><strong>Layout</strong></p>
-                      <p>
-                        <strong>Issue</strong> — the charts for the 2 portfolios sit too close together, making it hard to tell at a glance which chart belongs to which portfolio.
-                      </p>
-                      <p>
-                        <strong>Suggestion</strong> — add more space between the charts so they read as distinct and less cluttered.
-                      </p>
-                    </div>
-                    <div class="case-study__point">
-                      <p class="case-study__point-title"><strong>Portfolio names</strong></p>
-                      <p>
-                        <strong>Issue</strong> — portfolio names are causing confusion, especially when the module shows 2 portfolios’ data at once.
-                      </p>
-                      <p>
-                        <strong>Suggestion</strong> — change the labeling and add extra labeling to indicate which portfolio corresponds to which data — the portfolio pill currently sits too far from the chart data for people to connect the two.
-                      </p>
-                    </div>
-                    <div class="case-study__point">
-                      <p class="case-study__point-title"><strong>Colour use</strong></p>
-                      <p>
-                        <strong>Issue</strong> — the colours chosen are too similar, and only blue and purple are used — this causes confusion, as people expect those colours to be tied to a category when assets aren’t actually grouped by “blue” or “purple.” The colour in the 2nd screen’s table is also too closely related to the 260 portfolio colour, adding to the confusion.
-                      </p>
-                      <p>
-                        <strong>Suggestion</strong> — use colours that are easier to tell apart for the distribution.
-                      </p>
-                    </div>
-                    <div class="case-study__point">
-                      <p class="case-study__point-title"><strong>Cash asset clarification</strong></p>
-                      <p>
-                        <strong>Issue</strong> — confusion exists between an asset class (e.g. cash) and what people expect to see under it upon clicking in.
-                      </p>
-                      <p>
-                        <strong>Suggestion</strong> — add a description at the top of the table explaining the relationship between cash and the funds/stocks within it, e.g. “Here are the funds/stocks you’ve invested under fixed income.”
-                      </p>
-                    </div>
-                  </div>
+                <div class="case-study__stat">
+                  <p class="case-study__stat-label">Modules in hi/mid fidelity</p>
+                  <p class="case-study__stat-value">20</p>
                 </div>
-              </details>
-            </div>
-          </section>
-
-          <section class="case-study__section" id="advisor-interviews">
-            <h2>Advisor Interviews</h2>
-            <p>
-              We conducted interviews with 12 financial advisors (showing them our MVP prototype – the 10 MVP analysis items and gathering their feedback on it). Based on interviewing and gathering their feedback, I’ve synthesized the research results and came up with different relevant action items tackling each problem/opportunity area.
-            </p>
-            <p>
-              The action items are then brought to the product and development team to prioritize based on its importance and effort to execute.
-            </p>
-            <p>Below is a snapshot of the different action items that we’re going to carry out in our next design phase:</p>
-
-            <figure class="case-study__media case-study__card-figure--solo">
-              <div class="case-study__card-figure case-study__card-figure--bare">
-                <img
-                  src="../assets/case-studies/capintel/advisor-categories.png?v=2"
-                  alt="Major categories and action items board from advisor interviews"
-                  width="993"
-                  height="1024"
-                  loading="lazy"
-                />
               </div>
-              <figcaption class="case-study__figcaption">
-                Research findings theming and categorization
-              </figcaption>
-            </figure>
+              <p>
+                Research informed hi-fi updates; beta feedback continued to shape the remaining modules. A longer-form
+                write-up (per-module iterations and tooltip studies) is preserved in the project archive.
+              </p>
+            </section>
 
-            <figure class="case-study__media case-study__card-figure--solo">
-              <div class="case-study__card-figure case-study__card-figure--bare">
-                <img
-                  src="../assets/case-studies/capintel/advisor-needs.png?v=1"
-                  alt="Advisor needs prioritization scale from Need less to Need More across 10 action items"
-                  width="1024"
-                  height="388"
-                  loading="lazy"
-                />
-              </div>
-              <figcaption class="case-study__figcaption">
-                The 10 action items from advisor interviews, prioritized on a Need less → Need More scale
-              </figcaption>
-            </figure>
-
-            <p>
-              Each action item is supported by quotes from participants (the financial advisors); I would also include a percentage/ratio for number of users who said something similar to show if a point being brought up is singular or recurring from people being interviewed.
-            </p>
-          </section>
-
-          <section class="case-study__section" id="future-vision">
-            <h2>Future Vision</h2>
-            <div class="case-study__embed">
-              <iframe
-                title="Digital financial proposal — future vision prototype"
-                src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2FAPftgByuDMjV4MFZxvoTV1%2F10-op%3Fnode-id%3D2-11505%26scaling%3Dscale-down-width%26starting-point-node-id%3D136%253A108306%26page-id%3D0%253A1"
-                allowfullscreen
-                loading="lazy"
-              ></iframe>
-            </div>
-            <p class="case-study__embed-link">
-              <a
-                href="https://www.figma.com/proto/APftgByuDMjV4MFZxvoTV1/10-op?node-id=2-11505&amp;scaling=scale-down-width&amp;starting-point-node-id=136%3A108306&amp;page-id=0%3A1"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Open clickable prototype
-              </a>
-            </p>
-          </section>
-
-          <section class="case-study__section" id="final-thoughts">
-            <h2>Final Thoughts</h2>
-
-            <h3 class="case-study__final-title">Challenges</h3>
-            <p>Multiple user groups had to be considered: financial advisors and their clients.</p>
-            <ul class="case-study__list">
-              <li>Clients can be further segmented by level of financial literacy</li>
-              <li>The application risks feeling technical and jargon-heavy for people unfamiliar with finance</li>
-              <li>
-                Advisors want control over what they share with clients — balancing that against broad accessibility drives many design decisions
-              </li>
-            </ul>
-
-            <h3 class="case-study__final-title case-study__subsection--follow">Status</h3>
-            <div class="case-study__stat-grid">
-              <div class="case-study__stat">
-                <p class="case-study__stat-label">Analysis items for MVP</p>
-                <p class="case-study__stat-value">10</p>
-              </div>
-              <div class="case-study__stat">
-                <p class="case-study__stat-label">Modules in Hi/Mid fidelity</p>
-                <p class="case-study__stat-value">20</p>
-              </div>
-            </div>
-            <p>
-              Research is complete on nearly every analysis item, with findings applied to the Hi-Fi mockups. Action items are prioritized for the beta phase, going out to pro-active users.
-            </p>
-            <p>Beta feedback informed how the remaining 20 modules proceed.</p>
-          </section>
+            <section class="case-study__section" id="learnings">
+              <h2>What I learned</h2>
+              <ul class="case-study__list">
+                <li>
+                  <strong>Design for two audiences at once.</strong> Advisors need speed and control; clients need plain
+                  language and guardrails. The same module has to serve both.
+                </li>
+                <li>
+                  <strong>Ship modularity early.</strong> Treating each analysis block as its own unit let us meet
+                  compliance and engineering limits without freezing the whole product.
+                </li>
+                <li>
+                  <strong>Cut the doc, not the insight.</strong> Moving off PDFs was not about prettier charts — it was
+                  about navigation, pacing, and what to reveal when.
+                </li>
+              </ul>
+            </section>
           </div>
         </div>
       </article>
@@ -1424,7 +277,6 @@
       <script>Layout.footer()</script>
     </main>
 
-
-    <script src="../script.js?v=case-study-nav4"></script>
+    <script src="../script.js?v=case-study-nav5"></script>
   </body>
 </html>

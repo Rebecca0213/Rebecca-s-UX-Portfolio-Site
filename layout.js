@@ -1,7 +1,7 @@
 (() => {
   const BASE = /\/case-studies(\/|$)/.test(window.location.pathname) ? "../" : "";
   // Flip off when case studies are ready to share again (keep in sync with case-study-lock.js).
-  const CASE_STUDIES_LOCKED = true;
+  const CASE_STUDIES_LOCKED = false;
   const asset = (path) => {
     if (!path) return "";
     const hashIndex = path.indexOf("#");
@@ -598,18 +598,29 @@
     },
 
     nav() {
-      return `${html.cursor()}
-    <header class="nav">
-      <a href="${asset("index.html")}" class="nav__logo">
-        Rebecca S<span class="accent-z accent-z--interactive" tabindex="0">z</span>eto
-      </a>
-      <nav class="nav__links" aria-label="Primary">
+      const logo = `Rebecca S<span class="accent-z accent-z--interactive" tabindex="0">z</span>eto`;
+      const topNav = isHome()
+        ? `
+    <header class="site-top-nav" hidden aria-hidden="true">
+      <a href="${asset("index.html")}" class="site-nav__brand site-top-nav__brand">${logo}</a>
+      <nav class="site-top-nav__links" aria-label="Primary">
         ${navWorksLink()}
         ${navLink("blog.html", "blog", "Blog")}
         ${navLink("about.html", "about", "About Me")}
         ${navLink("contact.html", "contact", "Contact")}
       </nav>
-    </header>`;
+    </header>`
+        : "";
+      return `${html.cursor()}
+    <aside class="site-nav case-study__nav" aria-label="Site">
+      <a href="${asset("index.html")}" class="site-nav__brand">${logo}</a>
+      <ul class="case-study__toc site-nav__links">
+        <li>${navWorksLink()}</li>
+        <li>${navLink("blog.html", "blog", "Blog")}</li>
+        <li>${navLink("about.html", "about", "About Me")}</li>
+        <li>${navLink("contact.html", "contact", "Contact")}</li>
+      </ul>
+    </aside>${topNav}`;
     },
 
     footer() {
@@ -672,7 +683,7 @@
         ? "Rebecca Szeto is a systems-thinking product designer."
         : "Featured Works";
       return `
-      <section class="works" id="works">
+      <section class="works${isHome() ? " works--hero" : ""}" id="works">
         <div class="works__layout">
           <div class="works__main">
             <div class="works__header${isHome() ? " works__header--intro" : ""}">
@@ -680,7 +691,7 @@
                 isHome()
                   ? `
               <div class="works__intro-lead">
-                <h2 class="works__title works__title--intro">${worksTitle}</h2>
+                <h1 class="works__title works__title--intro">${worksTitle}</h1>
                 <div class="works__award" aria-label="UX Design Awards nomination">${uxAwardMarkup()}</div>
               </div>`
                   : `<h2 class="works__title">${worksTitle}</h2>`

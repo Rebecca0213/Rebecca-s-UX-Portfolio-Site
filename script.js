@@ -1,17 +1,127 @@
-// Keep CSS --nav-height in sync so fixed nav doesn't cover page content
+// Name + link list live in the same aside so they scroll together.
 (() => {
-  const nav = document.querySelector(".nav");
-  if (!nav) return;
+  const nav = document.querySelector("aside.site-nav");
+  const brand = document.querySelector("a.site-nav__brand");
+  if (nav && brand && brand.parentElement !== nav) {
+    nav.prepend(brand);
+  }
+})();
 
-  const syncNavHeight = () => {
-    document.documentElement.style.setProperty("--nav-height", `${nav.offsetHeight}px`);
+// Homepage: side nav only in the Works band; island + footer use the top bar.
+(() => {
+  const nav = document.querySelector("aside.site-nav");
+  const main = document.querySelector("main");
+  if (!nav || !main) return;
+
+  if (document.body.classList.contains("page-home")) {
+    const works = document.getElementById("works");
+    if (!works) return;
+
+    document.getElementById("site-home-lower")?.remove();
+
+    const shell = document.querySelector(".site-shell");
+    if (shell) {
+      const parent = shell.parentNode;
+      while (shell.firstChild) parent.insertBefore(shell.firstChild, shell);
+      shell.remove();
+    }
+
+    if (!document.getElementById("site-home-works-band")) {
+      const band = document.createElement("div");
+      band.className = "site-home__works-band";
+      band.id = "site-home-works-band";
+      works.parentNode.insertBefore(band, works);
+      band.append(nav, works);
+    }
+
+    const topNav = document.querySelector(".site-top-nav");
+    if (works && topNav) {
+      const setWorksMode = (inWorks) => {
+        document.body.classList.toggle("home-in-works", inWorks);
+        document.body.classList.toggle("home-off-works", !inWorks);
+        topNav.hidden = inWorks;
+        topNav.setAttribute("aria-hidden", inWorks ? "true" : "false");
+        window.dispatchEvent(new CustomEvent("home-nav-mode", { detail: { inWorks } }));
+      };
+
+      const updateWorksMode = () => {
+        const rect = works.getBoundingClientRect();
+        const line = 96;
+        const inWorks = rect.bottom > line && rect.top < window.innerHeight - 48;
+        setWorksMode(inWorks);
+      };
+
+      let modeRaf = 0;
+      const onModeScroll = () => {
+        if (modeRaf) return;
+        modeRaf = requestAnimationFrame(() => {
+          modeRaf = 0;
+          updateWorksMode();
+        });
+      };
+
+      setWorksMode(true);
+      updateWorksMode();
+      window.addEventListener("scroll", onModeScroll, { passive: true });
+      window.addEventListener("resize", updateWorksMode, { passive: true });
+    }
+    return;
+  }
+
+  if (!nav.parentElement?.classList.contains("site-shell")) {
+    const shell = document.createElement("div");
+    shell.className = "site-shell";
+    nav.before(shell);
+    shell.append(nav, main);
+  }
+})();
+
+(() => {
+  const nav = document.querySelector("aside.site-nav");
+  const brand = document.querySelector(".site-nav__brand");
+  const topNav = document.querySelector(".site-top-nav");
+  const isHome = document.body.classList.contains("page-home");
+
+  const syncSiteNav = () => {
+    const mobile = window.matchMedia("(max-width: 767px)").matches;
+    document.documentElement.style.setProperty("--site-nav-width", "0px");
+
+    const inWorks = isHome && document.body.classList.contains("home-in-works");
+    const offWorks = isHome && document.body.classList.contains("home-off-works");
+
+    if (offWorks && topNav) {
+      document.documentElement.style.setProperty("--nav-height", `${topNav.offsetHeight}px`);
+      return;
+    }
+
+    if (inWorks && nav) {
+      const brandBand = brand ? brand.offsetHeight + (mobile ? 16 : 18) : 0;
+      document.documentElement.style.setProperty(
+        "--nav-height",
+        mobile ? `${nav.offsetHeight + brandBand}px` : "0px",
+      );
+      document.documentElement.style.setProperty(
+        "--home-site-nav-half",
+        `${nav.offsetHeight / 2}px`,
+      );
+      return;
+    }
+
+    if (nav) {
+      document.documentElement.style.setProperty(
+        "--nav-height",
+        mobile ? `${nav.offsetHeight}px` : "0px",
+      );
+    }
   };
 
-  syncNavHeight();
-  window.addEventListener("resize", syncNavHeight, { passive: true });
+  syncSiteNav();
+  window.addEventListener("resize", syncSiteNav, { passive: true });
+  window.addEventListener("home-nav-mode", syncSiteNav);
 
   if (typeof ResizeObserver !== "undefined") {
-    new ResizeObserver(syncNavHeight).observe(nav);
+    if (nav) new ResizeObserver(syncSiteNav).observe(nav);
+    if (topNav) new ResizeObserver(syncSiteNav).observe(topNav);
   }
 })();
 
@@ -266,7 +376,7 @@ if (audio) {
 const cursor = document.querySelector(".hero__cursor");
 const interactiveZs = document.querySelectorAll(".accent-z--interactive");
 const heroAccentZ = document.querySelector(".hero__title .accent-z--interactive");
-const navAccentZ = document.querySelector(".nav__logo .accent-z--interactive");
+const navAccentZ = document.querySelector(".site-nav__brand .accent-z--interactive");
 const restingAccentZ = heroAccentZ || navAccentZ;
 
 function bounceZ(element) {
@@ -624,7 +734,7 @@ if (cordPath) {
   cordPath.setAttribute("d", parts.join(" "));
 }
 
-// Page skeleton loader. The homepage hero is the island, so nothing covers it.
+// Page skeleton loader. Featured Works is the homepage hero, so nothing covers it.
 (() => {
   if (document.body.classList.contains("page-home")) {
     const openWorks = () => location.hash === "#works";
@@ -665,7 +775,9 @@ if (cordPath) {
       else window.scrollTo(0, 0);
     }, { once: true, passive: true });
     window.addEventListener("hashchange", scrollToFeaturedWorks);
-    document.querySelectorAll('.nav__links a[href="#works"]').forEach((link) => {
+    const worksNavSelector =
+      '.site-nav__links a[href="#works"], .site-nav__links a[href*="#works"], .site-top-nav__links a[href="#works"], .site-top-nav__links a[href*="#works"]';
+    document.querySelectorAll(worksNavSelector).forEach((link) => {
       link.addEventListener("click", (event) => {
         event.preventDefault();
         history.pushState(null, "", "#works");
@@ -706,7 +818,10 @@ if (cordPath) {
     return;
   }
 
-  const minDelay = new Promise((resolve) => window.setTimeout(resolve, 2200));
+  const isCaseStudy = document.body.classList.contains("page-case-study");
+  const minDelay = new Promise((resolve) =>
+    window.setTimeout(resolve, isCaseStudy ? 600 : 2200),
+  );
   const fontsReady = document.fonts?.ready ?? Promise.resolve();
 
   const reveal = () => {
@@ -719,8 +834,33 @@ if (cordPath) {
     window.addEventListener("load", reveal, { once: true });
   }
 
-  window.setTimeout(dismiss, 3500);
+  window.setTimeout(dismiss, isCaseStudy ? 1400 : 3500);
 })();
+
+if (document.body.classList.contains("page-case-study")) {
+  document.querySelectorAll(".case-study__back").forEach((back) => {
+    back.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+        return;
+      }
+
+      const href = back.getAttribute("href");
+      if (!href) return;
+
+      document.getElementById("page-loader")?.remove();
+      document.body.classList.remove("is-loading");
+      document.body.classList.add("is-ready");
+
+      try {
+        window.location.assign(new URL(href, window.location.href).href);
+      } catch {
+        window.location.assign(href);
+      }
+
+      event.preventDefault();
+    });
+  });
+}
 
 // Case study sidebar — scroll-spy + dot marker on active TOC link
 const caseStudyNav = document.querySelector(".case-study__nav");
@@ -1078,29 +1218,6 @@ document.querySelectorAll("[data-case-study-carousel]").forEach((root) => {
 
   goTo(index);
 });
-
-/* Home nav: transparent over the island hero, solid once the page scrolls past it */
-(() => {
-  const hero = document.querySelector(".hero--island");
-  const nav = document.querySelector(".nav");
-  if (!hero || !nav) return;
-
-  const syncNav = () => {
-    nav.classList.toggle("is-solid", hero.getBoundingClientRect().bottom <= nav.offsetHeight);
-  };
-
-  let navScrollRaf = 0;
-  const onNavScroll = () => {
-    if (navScrollRaf) return;
-    navScrollRaf = requestAnimationFrame(() => {
-      navScrollRaf = 0;
-      syncNav();
-    });
-  };
-  syncNav();
-  window.addEventListener("scroll", onNavScroll, { passive: true });
-  window.addEventListener("resize", syncNav, { passive: true });
-})();
 
 /* Hero award: peel off as the next section scrolls past it */
 (() => {
@@ -1567,7 +1684,7 @@ document.querySelectorAll("[data-case-study-carousel]").forEach((root) => {
     }
 
     scroll.scrollTop = 0;
-    snapScroll(0);
+    snapScroll(pageScrollAtOpen);
     // Keep .is-open so the panel stays pinned to the hero's right edge while the island widens.
     document.body.classList.add("welcome-closing");
 
@@ -1580,7 +1697,7 @@ document.querySelectorAll("[data-case-study-carousel]").forEach((root) => {
       panel.classList.remove("is-open");
       panel.setAttribute("aria-hidden", "true");
       document.body.classList.remove("welcome-open", "welcome-closing", "welcome-below-hero");
-      snapScroll(0);
+      snapScroll(pageScrollAtOpen);
       requestAnimationFrame(() => {
         panel.style.transition = "";
         if (hero) hero.style.transition = "";

@@ -1,6 +1,6 @@
 (() => {
   // Flip off when case studies are ready to share again.
-  const LOCK_ALL_CASE_STUDIES = true;
+  const LOCK_ALL_CASE_STUDIES = false;
 
   const PASSWORD = "becca";
   // Session-only storage: unlocks clear when the browser session ends (tab/window closed).
@@ -286,6 +286,26 @@
 
   sessionStorage.removeItem(LEGACY_STORAGE_KEY);
   initBackContext();
+
+  const syncSidebarBackLinks = () => {
+    const { href, label } = getBackTarget();
+    document.querySelectorAll(".case-study__back").forEach((link) => {
+      link.href = href;
+      link.setAttribute("aria-label", label);
+    });
+  };
+
+  const lockingEnabled = LOCK_ALL_CASE_STUDIES || PROTECTED_SLUGS.size > 0;
+  if (!lockingEnabled) {
+    document.documentElement.classList.remove("case-study-locked");
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", syncSidebarBackLinks, { once: true });
+    } else {
+      syncSidebarBackLinks();
+    }
+    return;
+  }
+
   initPageGate();
 
   if (document.readyState === "loading") {
