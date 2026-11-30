@@ -7,7 +7,7 @@
   }
 })();
 
-// Homepage: side nav only in the Works band; island + footer use the top bar.
+// Homepage: side nav in Works; top bar only in the footer (hidden on the island).
 (() => {
   const nav = document.querySelector("aside.site-nav");
   const main = document.querySelector("main");
@@ -36,68 +36,83 @@
 
     const topNav = document.querySelector(".site-top-nav");
     const band = document.getElementById("site-home-works-band") || works;
+    const island = document.getElementById("island");
     if (band && topNav) {
       const TOP_NAV_HEIGHT_FALLBACK = 83;
-      let mode = null;
+      let navMode = null;
 
       const measureTopNavHeight = () => topNav.offsetHeight || TOP_NAV_HEIGHT_FALLBACK;
 
-      const syncHomeNavHeight = (inWorks) => {
+      const syncHomeNavHeight = (showTopNav) => {
         document.documentElement.style.setProperty(
           "--nav-height",
-          inWorks ? "0px" : `${measureTopNavHeight()}px`,
+          showTopNav ? `${measureTopNavHeight()}px` : "0px",
         );
       };
 
-      const setWorksMode = (inWorks) => {
-        if (mode === inWorks) return;
-        mode = inWorks;
-
-        if (inWorks) {
-          topNav.hidden = true;
-          topNav.setAttribute("aria-hidden", "true");
-          document.body.classList.add("home-in-works");
-          document.body.classList.remove("home-off-works");
-          syncHomeNavHeight(true);
-        } else {
-          topNav.hidden = false;
-          topNav.setAttribute("aria-hidden", "false");
-          document.body.classList.add("home-off-works");
-          document.body.classList.remove("home-in-works");
-          syncHomeNavHeight(false);
+      const readHomeNavMode = () => {
+        const bandRect = band.getBoundingClientRect();
+        const stickTop = 24;
+        if (bandRect.bottom > stickTop && bandRect.top < window.innerHeight) {
+          return "works";
         }
 
-        window.dispatchEvent(new CustomEvent("home-nav-mode", { detail: { inWorks } }));
+        if (island) {
+          const islandRect = island.getBoundingClientRect();
+          if (islandRect.bottom > 0 && islandRect.top < window.innerHeight) {
+            return "island";
+          }
+        }
+
+        return "footer";
       };
 
-      const readInWorks = () => {
-        const rect = band.getBoundingClientRect();
-        const stickTop = 24;
-        return rect.bottom > stickTop && rect.top < window.innerHeight;
+      const setHomeNavMode = (nextMode) => {
+        if (navMode === nextMode) return;
+        navMode = nextMode;
+
+        const showTopNav = nextMode === "footer";
+        topNav.hidden = !showTopNav;
+        topNav.setAttribute("aria-hidden", showTopNav ? "false" : "true");
+
+        document.body.classList.toggle("home-in-works", nextMode === "works");
+        document.body.classList.toggle("home-in-island", nextMode === "island");
+        document.body.classList.toggle("home-off-works", nextMode === "footer");
+        syncHomeNavHeight(showTopNav);
+
+        window.dispatchEvent(
+          new CustomEvent("home-nav-mode", {
+            detail: { inWorks: nextMode === "works", mode: nextMode },
+          }),
+        );
       };
 
-      const updateWorksMode = () => setWorksMode(readInWorks());
+      const updateHomeNavMode = () => setHomeNavMode(readHomeNavMode());
 
-      if (typeof IntersectionObserver !== "undefined") {
-        const observer = new IntersectionObserver(updateWorksMode, {
+      const observe = (el) => {
+        if (!el || typeof IntersectionObserver === "undefined") return;
+        new IntersectionObserver(updateHomeNavMode, {
           root: null,
           threshold: [0, 0.001, 0.01, 0.1, 1],
-        });
-        observer.observe(band);
-      }
+        }).observe(el);
+      };
+
+      observe(band);
+      observe(island);
+      observe(document.querySelector(".site-footer"));
 
       let modeRaf = 0;
       const onModeScroll = () => {
         if (modeRaf) return;
         modeRaf = requestAnimationFrame(() => {
           modeRaf = 0;
-          updateWorksMode();
+          updateHomeNavMode();
         });
       };
 
-      setWorksMode(readInWorks());
+      setHomeNavMode(readHomeNavMode());
       window.addEventListener("scroll", onModeScroll, { passive: true });
-      window.addEventListener("resize", updateWorksMode, { passive: true });
+      window.addEventListener("resize", updateHomeNavMode, { passive: true });
     }
     return;
   }
@@ -138,12 +153,17 @@
     document.documentElement.style.setProperty("--site-nav-width", "0px");
 
     const inWorks = isHome && document.body.classList.contains("home-in-works");
+    const inIsland = isHome && document.body.classList.contains("home-in-island");
     const offWorks = isHome && document.body.classList.contains("home-off-works");
 
     if (offWorks && topNav) {
       const h = topNav.offsetHeight || 83;
       document.documentElement.style.setProperty("--nav-height", `${h}px`);
       return;
+    }
+
+    if ((inWorks || inIsland) && topNav) {
+      document.documentElement.style.setProperty("--nav-height", "0px");
     }
 
     if (inWorks && nav) {

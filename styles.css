@@ -653,8 +653,13 @@ body.page-home.home-off-works .site-top-nav {
   display: flex;
 }
 
-body.page-home.home-in-works .site-top-nav {
+body.page-home.home-in-works .site-top-nav,
+body.page-home.home-in-island .site-top-nav {
   display: none;
+}
+
+body.page-home.home-in-island {
+  padding-top: 0;
 }
 
 body.page-home.home-off-works {

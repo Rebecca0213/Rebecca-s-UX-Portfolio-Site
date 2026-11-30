@@ -7,7 +7,7 @@
   const STORAGE_KEY = "caseStudyUnlockedSlugs";
   const LEGACY_STORAGE_KEY = "caseStudyUnlocked";
   const BACK_CONTEXT_KEY = "caseStudyLockBack";
-  const PROTECTED_SLUGS = new Set();
+  const PROTECTED_SLUGS = new Set(["digital-banking-app", "parallel-life"]);
 
   const getSlugFromPath = (path) => {
     const parts = path.split("/");

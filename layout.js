@@ -769,23 +769,6 @@
                 coverVideo: "assets/case-studies/beem/member-rewards-cover.mp4?v=3",
               })}
               ${peekFolder({
-                id: 3,
-                project: "Digital Banking App",
-                client: "Beem",
-                href: "case-studies/digital-banking-app.html",
-                inProgress: true,
-                shipped: "July to Dec 2026 (Ongoing)",
-                shipLabel: "Shipped",
-              })}
-              ${peekFolder({
-                id: 4,
-                project: "Parallel Life (AI Native Feature)",
-                client: "Beem",
-                href: "case-studies/parallel-life.html",
-                shipped: "Summer 2027",
-                shipLabel: "Shipping",
-              })}
-              ${peekFolder({
                 id: 9,
                 project: "Managed Investing Marketing Page",
                 client: "Questrade",
@@ -812,6 +795,26 @@
                 href: "case-studies/social-startup-portal.html",
                 shipped: "April 2022",
                 coverVideo: "assets/case-studies/social-startup-portal/OpportunityDashboard.mp4?v=3",
+              })}
+              ${peekFolder({
+                id: 3,
+                project: "Digital Banking App",
+                client: "Beem",
+                href: "case-studies/digital-banking-app.html",
+                inProgress: true,
+                locked: true,
+                shipped: "July to Dec 2026 (Ongoing)",
+                shipLabel: "Shipped",
+              })}
+              ${peekFolder({
+                id: 4,
+                project: "Parallel Life (AI Native Feature)",
+                client: "Beem",
+                href: "case-studies/parallel-life.html",
+                inProgress: true,
+                locked: true,
+                shipped: "Summer 2027",
+                shipLabel: "Shipping",
               })}
               ${
                 hideConceptFolders()
