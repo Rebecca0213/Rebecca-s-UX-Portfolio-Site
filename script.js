@@ -35,21 +35,56 @@
     }
 
     const topNav = document.querySelector(".site-top-nav");
-    if (works && topNav) {
+    const band = document.getElementById("site-home-works-band") || works;
+    if (band && topNav) {
+      const TOP_NAV_HEIGHT_FALLBACK = 83;
+      let mode = null;
+
+      const measureTopNavHeight = () => topNav.offsetHeight || TOP_NAV_HEIGHT_FALLBACK;
+
+      const syncHomeNavHeight = (inWorks) => {
+        document.documentElement.style.setProperty(
+          "--nav-height",
+          inWorks ? "0px" : `${measureTopNavHeight()}px`,
+        );
+      };
+
       const setWorksMode = (inWorks) => {
-        document.body.classList.toggle("home-in-works", inWorks);
-        document.body.classList.toggle("home-off-works", !inWorks);
-        topNav.hidden = inWorks;
-        topNav.setAttribute("aria-hidden", inWorks ? "true" : "false");
+        if (mode === inWorks) return;
+        mode = inWorks;
+
+        if (inWorks) {
+          topNav.hidden = true;
+          topNav.setAttribute("aria-hidden", "true");
+          document.body.classList.add("home-in-works");
+          document.body.classList.remove("home-off-works");
+          syncHomeNavHeight(true);
+        } else {
+          topNav.hidden = false;
+          topNav.setAttribute("aria-hidden", "false");
+          document.body.classList.add("home-off-works");
+          document.body.classList.remove("home-in-works");
+          syncHomeNavHeight(false);
+        }
+
         window.dispatchEvent(new CustomEvent("home-nav-mode", { detail: { inWorks } }));
       };
 
-      const updateWorksMode = () => {
-        const rect = works.getBoundingClientRect();
-        const line = 96;
-        const inWorks = rect.bottom > line && rect.top < window.innerHeight - 48;
-        setWorksMode(inWorks);
+      const readInWorks = () => {
+        const rect = band.getBoundingClientRect();
+        const stickTop = 24;
+        return rect.bottom > stickTop && rect.top < window.innerHeight;
       };
+
+      const updateWorksMode = () => setWorksMode(readInWorks());
+
+      if (typeof IntersectionObserver !== "undefined") {
+        const observer = new IntersectionObserver(updateWorksMode, {
+          root: null,
+          threshold: [0, 0.001, 0.01, 0.1, 1],
+        });
+        observer.observe(band);
+      }
 
       let modeRaf = 0;
       const onModeScroll = () => {
@@ -60,8 +95,7 @@
         });
       };
 
-      setWorksMode(true);
-      updateWorksMode();
+      setWorksMode(readInWorks());
       window.addEventListener("scroll", onModeScroll, { passive: true });
       window.addEventListener("resize", updateWorksMode, { passive: true });
     }
@@ -73,6 +107,23 @@
     shell.className = "site-shell";
     nav.before(shell);
     shell.append(nav, main);
+  }
+})();
+
+// Footer stays full viewport width (not only the site-shell main column).
+(() => {
+  const footer = document.querySelector("footer.site-footer");
+  if (!footer) return;
+
+  const shell = document.querySelector(".site-shell");
+  if (shell?.contains(footer)) {
+    shell.after(footer);
+    return;
+  }
+
+  const main = document.querySelector("main");
+  if (main?.contains(footer)) {
+    main.after(footer);
   }
 })();
 
@@ -90,7 +141,8 @@
     const offWorks = isHome && document.body.classList.contains("home-off-works");
 
     if (offWorks && topNav) {
-      document.documentElement.style.setProperty("--nav-height", `${topNav.offsetHeight}px`);
+      const h = topNav.offsetHeight || 83;
+      document.documentElement.style.setProperty("--nav-height", `${h}px`);
       return;
     }
 

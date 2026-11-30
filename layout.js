@@ -21,6 +21,7 @@
     const path = window.location.pathname.replace(/\/$/, "");
     return path === "" || path.endsWith("/index.html") || path.endsWith("/index");
   };
+  const isCaseStudy = () => /\bpage-case-study\b/.test(bodyClass());
   const hideConceptFolders = () => isHome();
   const isCompactLoader = () => /\bpage-404\b/.test(bodyClass());
 
@@ -598,6 +599,10 @@
     },
 
     nav() {
+      if (isCaseStudy()) {
+        return html.cursor();
+      }
+
       const logo = `Rebecca S<span class="accent-z accent-z--interactive" tabindex="0">z</span>eto`;
       const topNav = isHome()
         ? `

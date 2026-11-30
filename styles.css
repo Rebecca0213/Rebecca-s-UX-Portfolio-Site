@@ -59,12 +59,14 @@ body {
   background-image: none;
 }
 
-/* overflow-x: clip on html/body breaks position: sticky (Works sidenav on homepage). */
-html:has(body.page-home) {
+/* overflow-x: clip on html/body breaks position: sticky (Works + case study sidebars). */
+html:has(body.page-home),
+html:has(body.page-case-study) {
   overflow-x: visible;
 }
 
-body.page-home {
+body.page-home,
+body.page-case-study {
   overflow-x: visible;
 }
 
@@ -484,17 +486,18 @@ body.page-case-study .page-loader__panel--case {
 
 /* ── Site nav in page flow (same pattern as case-study section nav) ── */
 
-/* Name + sidebar column — About/Blog/Contact (homepage Works uses its own band) */
+/* Name + sidebar column — matches homepage Works nav column */
 .site-shell {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
-  gap: 48px;
-  align-items: start;
+  gap: clamp(16px, 2.5vw, 28px);
+  align-items: stretch;
   width: 100%;
-  max-width: 1168px;
-  margin: 0 auto;
-  padding: 72px 96px 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
+  overflow: visible;
 }
 
 .site-shell > main {
@@ -502,18 +505,45 @@ body.page-case-study .page-loader__panel--case {
 }
 
 aside.site-nav.case-study__nav {
-  position: relative;
-  top: auto;
-  z-index: 25;
+  position: sticky;
+  top: 24px;
+  z-index: 30;
+  align-self: start;
   width: max-content;
-  max-width: 220px;
-  max-height: none;
-  margin: 0;
-  padding: 0;
-  gap: 12px;
+  max-width: none;
+  max-height: calc(100dvh - 48px);
+  margin: 24px 0 0;
+  padding: 0 0 0 clamp(20px, 4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
   background: transparent;
   border: none;
   box-sizing: border-box;
+  overflow: visible;
+}
+
+aside.site-nav a.site-nav__brand {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  max-width: none;
+  min-height: 44px;
+  padding: 0 0 0 14px;
+  margin: 0 0 120px -4px;
+  white-space: nowrap;
+  box-sizing: border-box;
+  overflow: visible;
 }
 
 a.site-nav__brand {
@@ -548,6 +578,14 @@ a.site-nav__brand {
   min-height: 0;
 }
 
+aside.site-nav .site-nav__links {
+  width: 100%;
+  max-width: 168px;
+  margin: 168px 0 0;
+  padding: 0;
+  gap: 0;
+}
+
 aside.site-nav .case-study__toc {
   gap: 0;
 }
@@ -566,7 +604,9 @@ body:not(.page-case-study) {
 aside.site-nav .case-study__toc a {
   padding: 2px 0 2px 14px;
   align-items: center;
-  min-height: 44px;
+  min-height: 32px;
+  font-size: 15px;
+  line-height: 1.28;
 }
 
 aside.site-nav .case-study__toc a[aria-current="page"] {
@@ -611,6 +651,10 @@ aside.site-nav .case-study__toc a[aria-current="page"]::before {
 
 body.page-home.home-off-works .site-top-nav {
   display: flex;
+}
+
+body.page-home.home-in-works .site-top-nav {
+  display: none;
 }
 
 body.page-home.home-off-works {
@@ -702,9 +746,10 @@ body.page-home.home-in-works .site-top-nav__brand {
     -webkit-overflow-scrolling: touch;
   }
 
-  /* Homepage Works: sticky name + links (column) for full band height. */
+  /* Homepage Works + interior pages: column nav (match desktop Works spacing). */
   body.page-home .site-home__works-band aside.site-nav.case-study__nav,
-  body.page-home #site-home-works-band > aside.site-nav.case-study__nav {
+  body.page-home #site-home-works-band > aside.site-nav.case-study__nav,
+  .site-shell > aside.site-nav.case-study__nav {
     position: sticky;
     top: 16px;
     left: auto;
@@ -720,11 +765,14 @@ body.page-home.home-in-works .site-top-nav__brand {
     overflow: visible;
   }
 
-  body.page-home .site-home__works-band a.site-nav__brand {
-    margin-bottom: 120px;
+  body.page-home .site-home__works-band a.site-nav__brand,
+  .site-shell > aside.site-nav a.site-nav__brand {
+    margin: 0 0 120px -4px;
+    font-size: 20px;
   }
 
-  body.page-home .site-home__works-band .site-nav__links {
+  body.page-home .site-home__works-band .site-nav__links,
+  .site-shell > aside.site-nav .site-nav__links {
     margin-top: 168px;
   }
 
@@ -3884,6 +3932,51 @@ body.page-case-study .site-shell {
   gap: clamp(20px, 4vw, 48px);
 }
 
+/* Interior pages — full-width white canvas (no grid-base gutters). */
+body.page-about,
+body.page-contact,
+body.page-blog,
+body.page-404 {
+  background-color: #fff;
+  background-image: none;
+  overflow-x: visible;
+}
+
+html:has(body.page-about),
+html:has(body.page-contact),
+html:has(body.page-blog),
+html:has(body.page-404) {
+  background-color: #fff;
+  overflow-x: visible;
+}
+
+body.page-about .site-shell,
+body.page-contact .site-shell,
+body.page-blog .site-shell,
+body.page-404 .site-shell,
+body.page-about .site-shell > main,
+body.page-contact .site-shell > main,
+body.page-blog .site-shell > main,
+body.page-404 .site-shell > main,
+body.page-about aside.site-nav.case-study__nav,
+body.page-contact aside.site-nav.case-study__nav,
+body.page-blog aside.site-nav.case-study__nav,
+body.page-404 aside.site-nav.case-study__nav {
+  background-color: #fff;
+}
+
+body.page-about .site-shell > main,
+body.page-contact .site-shell > main,
+body.page-blog .site-shell > main,
+body.page-404 .site-shell > main {
+  min-width: 0;
+  width: 100%;
+}
+
+body.page-case-study aside.site-nav {
+  display: none !important;
+}
+
 body.page-case-study aside.site-nav.case-study__nav {
   padding: clamp(20px, 4vw, 40px) 0 0 clamp(16px, 4vw, 96px);
 }
@@ -4395,12 +4488,13 @@ body.is-ready .case-arch.is-scrolling .case-arch__panel {
   display: grid;
   grid-template-columns: max-content minmax(0, 884px);
   gap: 48px;
-  align-items: start;
+  align-items: stretch;
 }
 
 aside.case-study__nav:not(.site-nav) {
   position: sticky;
   top: 24px;
+  align-self: start;
   z-index: 25;
   isolation: isolate;
   display: flex;
@@ -13192,8 +13286,17 @@ body.page-contact .contact-page__caller {
   /* Match case study header arch */
   --arch-curve-height: clamp(56px, 6.5vw, 112px);
   width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  box-sizing: border-box;
   background: var(--footer-sky);
   overflow: hidden;
+}
+
+body > .site-footer {
+  flex: none;
+  align-self: stretch;
 }
 
 /* Legacy pink-arch footers (none use this once --with-intro is global). */
